@@ -24,8 +24,8 @@
 .trl-ver{flex:none;min-width:max-content;font-size:12px;opacity:.65;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 .trl-dot{width:8px;height:8px;border-radius:50%;flex:none;background:currentColor}
-.trl-ok{color:var(--trl-ok)}.trl-warn{color:var(--trl-warn)}.trl-fail{color:var(--trl-fail)}
-.trl-idle{color:var(--trl-idle)}.trl-off{color:var(--trl-off)}
+.trl-ok{--trl-tone:var(--trl-ok);color:var(--trl-tone)}.trl-warn{--trl-tone:var(--trl-warn);color:var(--trl-tone)}.trl-fail{--trl-tone:var(--trl-fail);color:var(--trl-tone)}
+.trl-idle{--trl-tone:var(--trl-idle);color:var(--trl-tone)}.trl-off{--trl-tone:var(--trl-off);color:var(--trl-tone)}
 .trl-off .trl-dot{background:none;box-shadow:inset 0 0 0 2px currentColor}
 
 /* An app's mark is its own logo when its report carries one, otherwise its
@@ -89,7 +89,7 @@
 .trl-hs[hidden]{display:none}
 .trl-hs button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:26px;padding:0 12px;border:0 !important;border-radius:999px;margin:0 !important;
   background:transparent !important;color:inherit !important;font:500 12.5px/1 inherit;white-space:nowrap;cursor:pointer;opacity:.8;min-width:0 !important;
-  transition:background-color .15s,color .15s,opacity .15s}
+  transition:background-color var(--tt-motion-control-dur,150ms),color var(--tt-motion-control-dur,150ms),opacity var(--tt-motion-control-dur,150ms)}
 .trl-hs button:hover{background:color-mix(in srgb,currentColor 9%,transparent) !important;opacity:1}
 .trl-hs button[aria-checked="true"]{background:var(--tt-accent,#f4c63d) !important;color:var(--tt-accent-text,#161616) !important;opacity:1}
 .trl-hs button:focus-visible{outline:2px solid var(--tt-accent,#f4c63d);outline-offset:1px}
@@ -137,8 +137,8 @@
 .trl-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .trl-here{grid-column:1;grid-row:1}
 .trl-devs{grid-column:3;grid-row:1;display:flex;flex-direction:column;gap:10px}
-.trl-dev{position:relative;z-index:1;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:9px;padding:8px 10px 6px}
-.trl-here .trl-dev{border-color:#f4c63d;box-shadow:0 0 0 1px #f4c63d inset}
+.trl-dev{position:relative;z-index:1;border-radius:9px;padding:8px 10px 6px;background:color-mix(in srgb,currentColor 6%,transparent)}
+.trl-here .trl-dev{background:color-mix(in srgb,var(--tt-accent,#f4c63d) 16%,transparent)}
 .trl-dev.trl-gone{opacity:.6}
 .trl-dev-hd{display:flex;align-items:baseline;gap:8px;min-width:0;margin-bottom:4px}
 .trl-dev-name{font-weight:700;font-size:13px}
@@ -168,9 +168,8 @@
 /* The tile in no fortress. */
 .trl-empty{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 16px;margin:4px 0 6px;border-radius:9px;
   background:color-mix(in srgb,currentColor 5%,transparent)}
-.trl-empty-gl{width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,#f4c63d 22%,transparent);color:#b88a00}
-.Theme--black .trl-empty-gl,.Theme--gray .trl-empty-gl{color:#f4c63d}
-.trl-empty-gl svg{width:22px;height:22px}
+.trl-empty-gl{background:none;color:var(--tt-text-dim,var(--alt-text-color,#8d8d8d))}
+.trl-empty-gl svg{width:20px;height:20px}
 .trl-empty-text{flex:1 1 220px;display:grid;gap:3px;font-size:13px}
 .trl-empty-text span{opacity:.75}
 .trl-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 15px 8px 12px;border-radius:7px;font:600 13px/1.2 inherit;text-decoration:none !important;white-space:nowrap}
@@ -198,14 +197,19 @@
 .trl-dlg-text{min-width:0;overflow-wrap:anywhere}
 .trl-dlg-list .trl-t{flex:none;font-variant-numeric:tabular-nums;opacity:.65}
 .trl-dlg-tools{display:flex;justify-content:flex-end;margin-top:16px}
-.trl-dlg-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:6px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);
-  background:transparent;color:inherit;font:inherit;cursor:pointer}
-.trl-dlg-btn:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+.trl-dlg-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:6px;border:0;
+  background:color-mix(in srgb,currentColor 10%,transparent);color:inherit;font:inherit;cursor:pointer}
+.trl-dlg-btn:hover{background:color-mix(in srgb,currentColor 16%,transparent)}
 
 /* With TowerTorch a row, a control, a view and an option light in its
    hover, the one colour its own rows and buttons take. The list of apps stays
    dark on every theme, so it takes the dark one. */
 html.tt-popups-on .trl{--trl-hover:var(--tt-hover,color-mix(in srgb,currentColor 7%,transparent))}
+/* The states take TowerTorch's hues, and a row keeps the normal case quiet:
+   its words stay in the quiet text and only its dot carries the state. */
+html.tt-popups-on .trl,html.tt-popups-on .trl-dlg-back{--trl-ok:var(--tt-ok,#2f9e5b);--trl-warn:var(--tt-warn,#d97a1c);--trl-fail:var(--tt-err,#d64545);--trl-idle:var(--tt-info,#4a8fd9);--trl-off:var(--tt-text-dim,#8a8a8a)}
+html.tt-popups-on .trl-row>.trl-state{color:var(--tt-text-dim,inherit)}
+html.tt-popups-on .trl-row>.trl-state>.trl-dot{color:var(--trl-tone)}
 html.tt-popups-on :is(.trl-control:not(.tt-dash-btn),.trl-dlg-btn):hover{background:var(--tt-hover,color-mix(in srgb,currentColor 9%,transparent))}
 html.tt-popups-on .trl-hs button:not([aria-checked="true"]):hover{background:var(--tt-hover,color-mix(in srgb,currentColor 9%,transparent)) !important}
 html.tt-popups-on :is(.trl-pick,.trl-pick-top button):hover{background:var(--tt-hover-dark,#333) !important}
@@ -237,7 +241,9 @@ li.trl-w-item > .trl-dlg-text { flex: 1 1 200px; display: flex; flex-direction: 
   letter-spacing: normal !important; border: 0 !important; background: color-mix(in srgb, currentColor 10%, transparent) !important; color: inherit !important; box-shadow: none !important; }
 .trl-w-btn:hover { background: color-mix(in srgb, currentColor 16%, transparent) !important; }
 html.tt-popups-on .trl-w-btn:hover { background: var(--tt-hover, color-mix(in srgb, currentColor 9%, transparent)) !important; }
-.trl-w-btn:disabled { opacity: .5; cursor: default; }
+/* A disabled button keeps a faint wash and dims only its words. */
+.trl-w-btn:disabled { opacity: 1; background: rgb(255 255 255 / .06) !important; color: color-mix(in oklab, currentColor 38%, transparent) !important; cursor: not-allowed; }
+:is(.Theme--white, .Theme--azure) .trl-w-btn:disabled { background: rgb(0 0 0 / .05) !important; }
 .trl-w-btn .trl-gl svg { width: 12px; height: 12px; }
 .trl-w-input { flex: 1 1 180px; min-width: 0 !important; width: auto !important; margin: 0 !important; padding: 5px 9px !important; border: 0 !important; border-radius: 6px;
   background: color-mix(in srgb, currentColor 9%, transparent) !important; color: inherit !important; font: 13px/1.4 inherit !important; }
