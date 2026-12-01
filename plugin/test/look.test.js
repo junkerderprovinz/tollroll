@@ -6,7 +6,17 @@ const fs = require('node:fs');
 
 const PLUGIN = path.join(__dirname, '..', 'src', 'tollroll', 'usr', 'local', 'emhttp', 'plugins', 'tollroll');
 const read = (...p) => fs.readFileSync(path.join(PLUGIN, ...p), 'utf8');
-const rule = (css, sel) => (new RegExp('(?:^|[}\\s])' + sel.replace(/[.[\]()*+?^$|]/g, '\\$&') + '\\s*\\{([^}]*)\\}').exec(css) || [])[1];
+// The body of the first rule whose whole selector is sel, found as plain text:
+// the selector opens its line or follows the rule before it.
+function rule(css, sel) {
+  for (let at = css.indexOf(sel); at >= 0; at = css.indexOf(sel, at + 1)) {
+    const lead = css.slice(css.lastIndexOf('\n', at - 1) + 1, at).trim();
+    const open = css.indexOf('{', at);
+    if ((lead === '' || lead.endsWith('}')) && open >= 0 && css.slice(at + sel.length, open).trim() === '') {
+      return css.slice(open + 1, css.indexOf('}', open));
+    }
+  }
+}
 
 test("the switches, the save tick and the views move on TowerTorch's motion tokens", () => {
   const settings = read('styles', 'settings.css').replace(/\/\*[\s\S]*?\*\//g, '');
