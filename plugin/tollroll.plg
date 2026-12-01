@@ -33,6 +33,12 @@ One dashboard tile for the apps of your fortress: a row per app with how it is
 doing, and one log with the lines of all of them, filtered by a click. It joins
 the fortress with its phrase and reads the status report every member serves.
 
+### 1.2.5
+A log line that names its own level keeps it, so routine Matrix requests stop showing up as warnings.
+
+🐛 **Fixed**
+- **A line that calls itself INFO or DEBUG stays info,** even when a word like timeout turns up in it. Matrix asks for new messages with `timeout=30000` in the address, and each of those requests landed in the log as a warning.
+
 ### 1.2.4
 TollRoll is built on GlimStone 5.0.3, and the daily summary reaches Unraid's notifications with every line.
 
