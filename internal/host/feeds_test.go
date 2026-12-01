@@ -10,6 +10,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/junkerderprovinz/parleyport/kit/status"
 	"github.com/junkerderprovinz/tollroll/internal/board"
 )
 
@@ -167,5 +168,23 @@ func TestUserScriptLogsAreASourceOfTheirOwnByTheScriptsName(t *testing.T) {
 	}
 	if r := row(h.Rows("en"), Scripts); r == nil || r.Name != "User Scripts" {
 		t.Errorf("%+v", r)
+	}
+}
+
+func TestALineThatNamesItsOwnLevelKeepsIt(t *testing.T) {
+	for msg, want := range map[string]status.Severity{
+		"synapse.access.http.8008 - 643 - INFO - GET-1 - ::ffff:10.0.0.2 - 8008 - {@bot:host} Processed request: 30.001sec GET /_matrix/client/v3/sync?timeout=30000 200": info,
+		"time=2026-12-02T10:00:00Z level=info msg=\"retry after timeout\"":                                                                                                info,
+		"[debug] dial refused, trying the next peer":                                                                                                                      info,
+		"DEBUG connection timeout set to 5s":                                                                                                                              info,
+		"[warn] Transcoder is slow":                                                                                                                                       warn,
+		"Upstream timed out":                                                                                                                                              warn,
+		"INFO worker panic: runtime error":                                                                                                                                fault,
+		"ERROR - Database is locked":                                                                                                                                      fault,
+		"Starting Plex Media Server":                                                                                                                                      info,
+	} {
+		if got := levelOf(msg); got != want {
+			t.Errorf("levelOf(%q) = %v, want %v", msg, got, want)
+		}
 	}
 }

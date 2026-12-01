@@ -52,6 +52,7 @@ type feedLog struct {
 var (
 	tagError = regexp.MustCompile(`(?i:\blevel=(?:error|err|fatal|crit|critical)\b)|\b(?:ERROR|FATAL|CRITICAL)\b`)
 	tagWarn  = regexp.MustCompile(`(?i:\blevel=warn(?:ing)?\b|\[warn(?:ing)?\]|^warn(?:ing)?\b)|\b(?:WARN|WARNING)\b`)
+	tagInfo  = regexp.MustCompile(`(?i:\blevel=(?:info|debug|trace)\b|\[(?:info|debug|trace)\]|^(?:info|debug|trace)\b)|\b(?:INFO|DEBUG|TRACE)\b`)
 )
 
 // levelOf sorts a line no rule knows by its words: a crash or a level the
@@ -60,7 +61,11 @@ func levelOf(msg string) status.Severity {
 	switch {
 	case worse.MatchString(msg), tagError.MatchString(msg):
 		return fault
-	case tagWarn.MatchString(msg), bad.MatchString(msg):
+	case tagWarn.MatchString(msg):
+		return warn
+	case tagInfo.MatchString(msg):
+		return info
+	case bad.MatchString(msg):
 		return warn
 	}
 	return info
