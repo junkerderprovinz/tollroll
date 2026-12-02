@@ -75,3 +75,12 @@ test("with TowerTorch a row's state keeps its words quiet and gives its colour t
     assert.match(tile, new RegExp(`\\.trl-${tone}\\{--trl-tone:var\\(--trl-${tone}\\);color:var\\(--trl-tone\\)\\}`), tone);
   }
 });
+
+test('a disabled button keeps its look under the pointer', () => {
+  const settings = read('styles', 'settings.css');
+  const tile = read('styles', 'tile.css');
+  for (const [css, sel] of [[settings, '.trs-btn'], [settings, '.trs-btn.trs-btn-accent'], [tile, '.trl-w-btn'], [tile, 'html.tt-popups-on .trl-w-btn']]) {
+    assert.equal(rule(css, sel + ':hover'), undefined, sel + ' hovers while disabled');
+    assert.ok(rule(css, sel + ':not(:disabled):hover'), sel + ' has no hover');
+  }
+});

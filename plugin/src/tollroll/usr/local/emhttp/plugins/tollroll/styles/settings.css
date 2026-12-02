@@ -148,7 +148,7 @@ html:is(.Theme--white, .Theme--azure) .trs-hero { --trs-hero-sil: 30%; }
   display: inline-flex; align-items: center; gap: 7px; margin: 0 !important; min-width: 0 !important; padding: 8px 15px 8px 12px; border: none !important;
   border-radius: var(--trs-r-ctl); background: var(--trs-btn) !important; color: inherit !important; font: 13px/1.2 inherit; cursor: pointer; white-space: nowrap;
 }
-.trs-btn:hover { background: var(--trs-btn-hover) !important; }
+.trs-btn:not(:disabled):hover { background: var(--trs-btn-hover) !important; }
 .trs-btn:disabled { opacity: .6; cursor: default; }
 .trs-gl { display: inline-grid; place-items: center; flex: none; }
 .trs-gl svg { display: block; width: 16px; height: 16px; }
@@ -222,7 +222,7 @@ html:is(.Theme--white, .Theme--azure) .trs-hero { --trs-hero-sil: 30%; }
 .trs-vact .trs-btn[aria-busy="true"] { cursor: progress; }
 /* The one action is filled with the accent, the heading's colour. */
 .trs-btn.trs-btn-accent { background: var(--trs-head) !important; color: var(--trs-head-ink) !important; }
-.trs-btn.trs-btn-accent:hover { background: color-mix(in srgb, var(--trs-head) 85%, currentColor) !important; }
+.trs-btn.trs-btn-accent:not(:disabled):hover { background: color-mix(in srgb, var(--trs-head) 85%, currentColor) !important; }
 /* The dot before "What's new", grey while nothing is unseen. */
 .trs-vdot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--trs-dim); }
 

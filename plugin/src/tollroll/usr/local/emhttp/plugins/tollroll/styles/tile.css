@@ -239,8 +239,8 @@ li.trl-w-item > .trl-dlg-text { flex: 1 1 200px; display: flex; flex-direction: 
 .trl-w-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 1 1 100%; padding-left: 16px; }
 .trl-w-btn { margin: 0 !important; padding: 3px 10px !important; min-width: 0 !important; font: 500 12px/1.4 inherit !important; text-transform: none !important;
   letter-spacing: normal !important; border: 0 !important; background: color-mix(in srgb, currentColor 10%, transparent) !important; color: inherit !important; box-shadow: none !important; }
-.trl-w-btn:hover { background: color-mix(in srgb, currentColor 16%, transparent) !important; }
-html.tt-popups-on .trl-w-btn:hover { background: var(--tt-hover, color-mix(in srgb, currentColor 9%, transparent)) !important; }
+.trl-w-btn:not(:disabled):hover { background: color-mix(in srgb, currentColor 16%, transparent) !important; }
+html.tt-popups-on .trl-w-btn:not(:disabled):hover { background: var(--tt-hover, color-mix(in srgb, currentColor 9%, transparent)) !important; }
 /* A disabled button keeps a faint wash and dims only its words. */
 .trl-w-btn:disabled { opacity: 1; background: rgb(255 255 255 / .06) !important; color: color-mix(in oklab, currentColor 38%, transparent) !important; cursor: not-allowed; }
 :is(.Theme--white, .Theme--azure) .trl-w-btn:disabled { background: rgb(0 0 0 / .05) !important; }
