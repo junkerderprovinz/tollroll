@@ -337,6 +337,26 @@
     return out.sort(function (a, b) { return a.name.localeCompare(b.name); });
   }
 
+  /* search turns what was typed above the log into a test of a line: every
+     word has to be in its text or raw line, a word behind a ! must not be,
+     and * and ? stand for any run of characters and for one. An empty search
+     gives null, which keeps every line. */
+  function search(q) {
+    var want = [], not = [];
+    String(q || '').trim().split(/\s+/).forEach(function (w) {
+      var no = w.charAt(0) === '!';
+      if (no) w = w.slice(1);
+      if (!w) return;
+      var re = new RegExp(w.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.'), 'i');
+      (no ? not : want).push(re);
+    });
+    if (!want.length && !not.length) return null;
+    return function (l) {
+      var s = (l.text || '') + '\n' + (l.raw || '');
+      return want.every(function (re) { return re.test(s); }) && !not.some(function (re) { return re.test(s); });
+    };
+  }
+
   function lang(locale) {
     var m = /^([a-z]{2,3})(?:[_-]|$)/i.exec(String(locale || ''));
     return m ? m[1].toLowerCase() : 'en';
@@ -345,5 +365,5 @@
   return { fmt: fmt, plural: plural, rowStatus: rowStatus, foldQuiet: foldQuiet,
     hue: hue, mark: mark, timeLabel: timeLabel, subtitle: subtitle, needsYou: needsYou, lang: lang,
     safeIcon: safeIcon, markColors: markColors,
-    layout: layout, viewTitle: viewTitle, shown: shown, selLabel: selLabel, mapDevices: mapDevices, memberName: memberName, statusWindow: statusWindow, ago: ago, routerStatus: routerStatus, hubSettings: hubSettings, muteState: muteState, levelApps: levelApps, openPoints: openPoints, needItem: needItem };
+    layout: layout, viewTitle: viewTitle, shown: shown, selLabel: selLabel, mapDevices: mapDevices, memberName: memberName, statusWindow: statusWindow, ago: ago, routerStatus: routerStatus, hubSettings: hubSettings, muteState: muteState, levelApps: levelApps, openPoints: openPoints, needItem: needItem, search: search };
 });

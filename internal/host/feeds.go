@@ -161,17 +161,15 @@ func (h *Host) feedAdd(e entry) {
 	if h.feedLogs == nil {
 		h.feedLogs = map[string]*feedLog{}
 	}
-	h.seq++
-	e.id = h.seq
 	fl := h.feedLogs[e.app]
 	if fl == nil {
 		fl = &feedLog{}
 		h.feedLogs[e.app] = fl
 	}
 	if e.quiet {
-		fl.quiet = keep(append(fl.quiet, e), keepFeed)
+		h.put(&fl.quiet, e, keepFeed)
 	} else {
-		fl.lines = keep(append(fl.lines, e), keepFeed)
+		h.put(&fl.lines, e, keepFeed)
 	}
 }
 

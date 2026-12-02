@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -249,13 +250,17 @@ func TestTheLogIsReadOnFromItsCursor(t *testing.T) {
 
 func TestALongLogIsPagedAndTrimmed(t *testing.T) {
 	w := newWorld(t)
-	a := &fakeApp{rep: report("alpha", "Alpha", "1", status.StateOK), log: entries(450, t0)}
+	log := entries(450, t0)
+	for i := range log {
+		log[i].Text += " " + strconv.FormatInt(int64(i), 36)
+	}
+	a := &fakeApp{rep: report("alpha", "Alpha", "1", status.StateOK), log: log}
 	w.add("a", a)
 	v := w.view()
 	if len(v.Log) != perSource {
 		t.Fatalf("%d lines, want %d", len(v.Log), perSource)
 	}
-	if v.Log[len(v.Log)-1].Text != "line 450" {
+	if !strings.HasPrefix(v.Log[len(v.Log)-1].Text, "line 450 ") {
 		t.Fatalf("last line %q", v.Log[len(v.Log)-1].Text)
 	}
 }
@@ -462,5 +467,56 @@ func TestLocalsShowTheRowsAndLinesOfEach(t *testing.T) {
 	}
 	if l := ls.Lines("en"); len(l) != 2 || l[1].App != "tollroll" {
 		t.Errorf("%+v", l)
+	}
+}
+
+type linesLocal []Line
+
+func (l linesLocal) Rows(string) []App   { return nil }
+func (l linesLocal) Lines(string) []Line { return slices.Clone(l) }
+
+func at(s int) time.Time { return t0.Add(time.Duration(s) * time.Second) }
+
+func TestAnOwnRuleGivesALineItsLevel(t *testing.T) {
+	w := newWorld(t)
+	w.board.Local = linesLocal{
+		{ID: "c:1", At: at(1), App: "containers", Level: "warn", Text: "Matrix: GET /sync?timeout=30000"},
+		{ID: "u:1", At: at(2), App: "unraid", Level: "info", Text: "Disk 3 spun down", Raw: "emhttpd: spinning down /dev/sdc"},
+		{ID: "u:2", At: at(3), App: "unraid", Level: "info", Text: "Mover started"},
+	}
+	w.board.Rule = func(app, text string) (string, bool, bool) {
+		switch {
+		case app == "containers" && strings.Contains(text, "/sync"):
+			return "info", true, true
+		case strings.Contains(text, "/dev/sdc"):
+			return "error", false, true
+		}
+		return "", false, false
+	}
+	got := map[string]string{}
+	for _, l := range w.view().Log {
+		got[l.ID] = l.Level + fmt.Sprint(l.Quiet)
+	}
+	if got["c:1"] != "infotrue" || got["u:1"] != "errorfalse" || got["u:2"] != "infofalse" {
+		t.Errorf("%v", got)
+	}
+}
+
+func TestEqualLinesOfAnAppFoldIntoOne(t *testing.T) {
+	w := newWorld(t)
+	w.board.Local = linesLocal{
+		{ID: "c:1", At: at(1), App: "containers", Level: "info", Text: "Matrix: GET /sync 200 in 30.001sec"},
+		{ID: "u:1", At: at(2), App: "unraid", Level: "info", Text: "Mover started"},
+		{ID: "c:2", At: at(3), App: "containers", Level: "info", Text: "Matrix: GET /sync 200 in 29.870sec", Count: 4},
+		{ID: "c:3", At: at(4), App: "containers", Level: "info", Text: "Matrix: GET /sync 200 in 30.020sec"},
+		{ID: "c:4", At: at(5), App: "containers", Level: "warn", Text: "Matrix: GET /sync 200 in 30.020sec"},
+		{ID: "c:5", At: at(6), App: "containers", Level: "warn", Text: "Matrix: GET /sync 200 in 31.000sec"},
+	}
+	var got []string
+	for _, l := range w.view().Log {
+		got = append(got, fmt.Sprintf("%s×%d@%d", l.ID, l.Count, l.At.Sub(t0)/time.Second))
+	}
+	if fmt.Sprint(got) != "[u:1×0@2 c:3×6@4 c:5×2@6]" {
+		t.Errorf("%v", got)
 	}
 }

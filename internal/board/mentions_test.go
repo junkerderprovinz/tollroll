@@ -26,7 +26,7 @@ func TestTheLogOfAnAppIsSearchedForAName(t *testing.T) {
 func TestAChattyAppLeavesTheOthersTheirNewestLines(t *testing.T) {
 	var chatty []status.LogEntry
 	for i := range 2 * maxLines {
-		chatty = append(chatty, status.LogEntry{ID: strconv.Itoa(i + 1), At: t0.Add(time.Duration(i) * time.Second), Level: status.SeverityInfo, Text: "chatter"})
+		chatty = append(chatty, status.LogEntry{ID: strconv.Itoa(i + 1), At: t0.Add(time.Duration(i) * time.Second), Level: status.SeverityInfo, Text: "chatter " + strconv.FormatInt(int64(i), 36)})
 	}
 	f := &fake{apps: map[string]*fakeApp{
 		"m1": {rep: status.Report{App: status.App{ID: "chatty", Name: "Chatty"}, State: status.StateOK}, log: chatty},
@@ -37,7 +37,7 @@ func TestAChattyAppLeavesTheOthersTheirNewestLines(t *testing.T) {
 	b.Local = locals{lines: func() []Line {
 		var out []Line
 		for i := range maxLines {
-			out = append(out, Line{ID: "unraid:" + strconv.Itoa(i), At: t0.Add(time.Duration(i) * time.Millisecond), App: "unraid", Level: "info", Text: "noise"})
+			out = append(out, Line{ID: "unraid:" + strconv.Itoa(i), At: t0.Add(time.Duration(i) * time.Millisecond), App: "unraid", Level: "info", Text: "noise " + strconv.FormatInt(int64(i), 36)})
 		}
 		return out
 	}}

@@ -29,7 +29,7 @@
   var hsEl = document.getElementById('trl-hs');
 
   var view = null, fort = null, prefs = { view: 'log', hidden: [] }, openApp = null, views = VIEWS;
-  var follow = true, timer = null, picking = null, showQuiet = false;
+  var follow = true, timer = null, picking = null, showQuiet = false, wanted = null;
   // noting is the finding whose note is being written in the open view, kept
   // over the redraw of every poll.
   var noting = null;
@@ -71,7 +71,36 @@
   var rowsEl = el('ul', 'trl-rows');
   var logBox = el('div', 'trl-logbox');
   var logHead = el('div', 'trl-loghd');
+  var logPick = el('span', 'trl-pickbox');
   var logCount = el('span', 'trl-n');
+  // The search lives in the head for good, so a redraw never takes the
+  // caret out of it.
+  var findBox = el('label', 'trl-find');
+  var find = el('input');
+  find.type = 'search';
+  find.placeholder = L.t_search;
+  find.setAttribute('aria-label', L.t_search);
+  find.title = L.t_search_hint;
+  find.spellcheck = false;
+  find.autocomplete = 'off';
+  findBox.appendChild(glyph('IconSearch'));
+  findBox.appendChild(find);
+  find.addEventListener('input', function () {
+    wanted = C.search(find.value);
+    follow = true;
+    draw();
+  });
+  find.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && find.value) {
+      e.stopPropagation();
+      find.value = '';
+      wanted = null;
+      draw();
+    }
+  });
+  logHead.appendChild(logPick);
+  logHead.appendChild(logCount);
+  logHead.appendChild(findBox);
   var logEl = el('div', 'trl-log');
   logEl.setAttribute('role', 'log');
   logEl.tabIndex = 0;
@@ -291,7 +320,7 @@
   }
 
   function drawLog(lines, one) {
-    if (!lines.length) { note(view.apps.length ? L.t_nolog : L.t_empty); return; }
+    if (!lines.length) { note(wanted ? L.t_nofind : view.apps.length ? L.t_nolog : L.t_empty); return; }
     var apps = byKey();
     var now = new Date();
     logEl.classList.toggle('trl-dated', lines.some(function (l) { return new Date(l.at).toDateString() !== now.toDateString(); }));
@@ -314,6 +343,11 @@
       var m = el('span', 'trl-m', l.text);
       m.title = l.raw && l.raw !== l.text ? l.text + '\n' + l.raw : l.text;
       row.appendChild(m);
+      if (l.count > 1) {
+        var x = el('span', 'trl-x', '\u00d7' + l.count);
+        x.title = C.plural(L, 't_times', l.count, lang);
+        row.appendChild(x);
+      }
       frag.appendChild(row);
     });
     logEl.textContent = '';
@@ -704,10 +738,10 @@
       } else {
         var keys = chosen.map(function (a) { return a.key; });
         var lines = view.log.filter(function (l) { return keys.indexOf(l.app) >= 0; });
-        logHead.textContent = '';
-        drawPicker(logHead, 'log');
+        if (wanted) lines = lines.filter(wanted);
+        logPick.textContent = '';
+        drawPicker(logPick, 'log');
         logCount.textContent = C.plural(L, 't_lines', lines.length, lang);
-        logHead.appendChild(logCount);
         drawLog(lines, chosen.length === 1 ? chosen[0] : null);
         fillHeight(C.layout(view, fort, 'apps').apps);
       }

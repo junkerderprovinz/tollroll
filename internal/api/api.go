@@ -20,6 +20,7 @@ import (
 	"github.com/junkerderprovinz/tollroll/internal/host"
 	"github.com/junkerderprovinz/tollroll/internal/hub"
 	"github.com/junkerderprovinz/tollroll/internal/prefs"
+	"github.com/junkerderprovinz/tollroll/internal/rules"
 )
 
 const maxBody = 64 << 10
@@ -27,9 +28,9 @@ const maxBody = 64 << 10
 var langTag = regexp.MustCompile(`^[a-zA-Z]{2,3}([-_][a-zA-Z0-9]{2,8})?$`)
 
 // Deps are what the handler serves. Texts gives the words of a channel's
-// test message, Router what Unraid's syslog server keeps of the router, and
+// test message, Router what Unraid's syslog server keeps of the router,
 // Watch marks a finding of the server's watch as known or as a real
-// incident.
+// incident, and Rules are the user's own rules for the log.
 type Deps struct {
 	Board    *board.Board
 	Channels *channels.Store
@@ -41,6 +42,7 @@ type Deps struct {
 	Hub      *hub.Store
 	Advice   *advisor.Store
 	Facts    func() advisor.Facts
+	Rules    *rules.Store
 }
 
 type handler struct {
@@ -54,6 +56,7 @@ type handler struct {
 	hub      *hub.Store
 	advice   *advisor.Store
 	facts    func() advisor.Facts
+	rules    *rules.Store
 }
 
 // Fortress is the tile's membership in a fortress.
@@ -67,7 +70,7 @@ type Fortress interface {
 
 // New returns the handler.
 func New(d Deps) http.Handler {
-	h := &handler{board: d.Board, channels: d.Channels, texts: d.Texts, fortress: d.Fortress, prefs: d.Prefs, router: d.Router, watch: d.Watch, hub: d.Hub, advice: d.Advice, facts: d.Facts}
+	h := &handler{board: d.Board, channels: d.Channels, texts: d.Texts, fortress: d.Fortress, prefs: d.Prefs, router: d.Router, watch: d.Watch, hub: d.Hub, advice: d.Advice, facts: d.Facts, rules: d.Rules}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/board", h.view)
 	mux.HandleFunc("GET /api/icons", h.icons)
@@ -87,6 +90,8 @@ func New(d Deps) http.Handler {
 	mux.HandleFunc("PUT /api/hub", h.setHub)
 	mux.HandleFunc("GET /api/advice", h.suggestions)
 	mux.HandleFunc("POST /api/advice/dismiss", h.dismiss)
+	mux.HandleFunc("GET /api/rules", h.ownRules)
+	mux.HandleFunc("PUT /api/rules", h.setRules)
 	return mux
 }
 
@@ -111,6 +116,31 @@ func (h *handler) dismiss(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "save_failed"})
 	default:
 		h.suggestions(w, r)
+	}
+}
+
+func (h *handler) ownRules(w http.ResponseWriter, _ *http.Request) {
+	writeJSON(w, http.StatusOK, map[string][]rules.Rule{"rules": h.rules.Get()})
+}
+
+// setRules saves the user's rules for the log. The board drops the view it
+// keeps, so the tile shows the new levels at once.
+func (h *handler) setRules(w http.ResponseWriter, r *http.Request) {
+	var body struct {
+		Rules []rules.Rule `json:"rules"`
+	}
+	if !readJSON(w, r, &body) {
+		return
+	}
+	err := h.rules.Set(body.Rules)
+	switch {
+	case errors.Is(err, rules.ErrRules):
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid"})
+	case err != nil:
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "save_failed"})
+	default:
+		h.board.Stale()
+		h.ownRules(w, r)
 	}
 }
 

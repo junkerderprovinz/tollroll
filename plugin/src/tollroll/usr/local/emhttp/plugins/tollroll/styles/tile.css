@@ -57,6 +57,8 @@
 .trl-app{flex:none;width:8.5em;display:inline-flex;align-items:center;gap:6px;color:#a8a8a8;overflow:hidden}
 .trl-app span:last-child{overflow:hidden;text-overflow:ellipsis}
 .trl-m{overflow:hidden;text-overflow:ellipsis}
+/* How often a line came in a row, kept in sight at the end of a long one. */
+.trl-x{flex:none;margin-left:auto;padding:0 7px;border-radius:999px;background:#262626;color:#c6c6c6;font-size:11px;line-height:1.6;font-variant-numeric:tabular-nums}
 .trl-note{color:#8d8d8d;white-space:normal}
 .trl-note a{color:#f4c63d}
 .trl-note.trl-l-error{color:#ff8389}
@@ -107,6 +109,16 @@
 .trl-loghd{position:relative;display:flex;align-items:center;gap:10px;padding:8px 12px 6px;background:#161616;color:#e0e0e0;border-radius:4px 4px 0 0;
   border-bottom:1px solid #2a2a2a;font-size:12px}
 .trl-loghd .trl-n{margin-left:auto;color:#8d8d8d;font-variant-numeric:tabular-nums}
+.trl-pickbox{display:contents}
+.trl-find{display:inline-flex;align-items:center;gap:6px;flex:0 1 190px;min-width:120px;height:28px;padding:0 6px 0 10px;margin:0;border-radius:999px;
+  background:#262626;color:#8d8d8d;font-weight:400;cursor:text}
+.trl-find:focus-within{outline:2px solid #f4c63d;outline-offset:1px}
+.trl-find .trl-gl,.trl-find svg{width:13px;height:13px;flex:none}
+.trl-find input{flex:1 1 auto;min-width:0;width:auto !important;height:auto !important;margin:0 !important;padding:0 !important;border:0 !important;border-radius:0 !important;
+  background:none !important;box-shadow:none !important;outline:0 !important;color:#e0e0e0 !important;font-family:inherit;font-size:12.5px;font-weight:400;line-height:1.2}
+.trl-find input::placeholder{color:#8d8d8d;opacity:1}
+.trl-find input::-webkit-search-cancel-button{filter:invert(.8);cursor:pointer}
+@container (max-width:400px){.trl-find{flex-basis:120px}.trl-loghd .trl-n{display:none}.trl-find{margin-left:auto}}
 .trl-logbox-full .trl-log{border-radius:0 0 4px 4px}
 .trl-pick{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px 0 9px;border:0 !important;border-radius:999px;margin:0 !important;min-width:0 !important;
   background:#262626 !important;color:#e0e0e0 !important;font:500 12.5px/1 inherit;cursor:pointer}

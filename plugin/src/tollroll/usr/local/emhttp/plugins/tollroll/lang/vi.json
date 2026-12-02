@@ -339,5 +339,22 @@
   "t_w_failed": "Chưa được rồi. Bạn thử lại nhé.",
   "t_open_title": "Các mục còn mở của mọi ứng dụng",
   "s_hub": "Trung tâm thông báo",
-  "r_delivered": "Đã chuyển một tin nhắn từ {name}"
+  "r_delivered": "Đã chuyển một tin nhắn từ {name}",
+  "t_search": "Tìm trong nhật ký",
+  "t_search_hint": "Mỗi từ phải có trong dòng. * thay cho bất kỳ ký tự nào, ? thay cho một ký tự, còn từ có ! phía trước sẽ loại bỏ dòng. Esc xóa tìm kiếm.",
+  "t_nofind": "Không có dòng nào khớp với tìm kiếm.",
+  "t_times_other": "{n} lần liên tiếp",
+  "s_rules": "Quy tắc riêng",
+  "s_rules_hint": "Dòng chứa các từ của một quy tắc sẽ nhận mức của quy tắc đó, bất kể TollRoll đã đoán thế nào. * thay cho bất kỳ ký tự nào và ? thay cho một ký tự, không phân biệt chữ hoa chữ thường. Nếu nhiều quy tắc khớp, quy tắc đầu tiên được áp dụng.",
+  "s_rules_none": "Chưa có quy tắc nào.",
+  "s_rule_match": "Từ trong dòng",
+  "s_rule_app": "Ứng dụng",
+  "s_rule_any": "Mọi ứng dụng",
+  "s_rule_level": "Mức",
+  "s_rule_quiet": "Thường lệ, thu gọn",
+  "s_rule_info": "Thông tin",
+  "s_rule_warn": "Cảnh báo",
+  "s_rule_error": "Lỗi",
+  "s_rule_add": "Thêm quy tắc",
+  "s_rule_remove": "Xóa quy tắc"
 }
