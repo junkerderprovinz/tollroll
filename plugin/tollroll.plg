@@ -33,6 +33,15 @@ One dashboard tile for the apps of your fortress: a row per app with how it is
 doing, and one log with the lines of all of them, filtered by a click. It joins
 the fortress with its phrase and reads the status report every member serves.
 
+### 1.2.6
+TollRoll is built on GlimStone 5.0.4, and a button you cannot use yet stays dim under the pointer.
+
+🎨 **Design**
+- **Built on GlimStone 5.0.4.**
+
+🐛 **Fixed**
+- **A button you cannot use yet stays dim under the pointer.** It lit up like a working one, and a dimmed accent button took on the accent's hover colour.
+
 ### 1.2.5
 A log line that names its own level keeps it, so routine Matrix requests stop showing up as warnings.
 
