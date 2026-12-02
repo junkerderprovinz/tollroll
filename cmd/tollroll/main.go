@@ -31,6 +31,7 @@ import (
 	"github.com/junkerderprovinz/tollroll/internal/journal"
 	"github.com/junkerderprovinz/tollroll/internal/plugins"
 	"github.com/junkerderprovinz/tollroll/internal/prefs"
+	"github.com/junkerderprovinz/tollroll/internal/rules"
 )
 
 type config struct {
@@ -40,6 +41,7 @@ type config struct {
 	Dynamix  string
 	Fortress string
 	Tile     string
+	Rules    string
 	Watch    string
 	Hub      string
 	HubState string
@@ -59,6 +61,7 @@ func configFromEnv() config {
 		Dynamix:  cmp.Or(os.Getenv("DYNAMIX_CFG"), "/boot/config/plugins/dynamix/dynamix.cfg"),
 		Fortress: cmp.Or(os.Getenv("FORTRESS"), "/boot/config/plugins/tollroll/fortress"),
 		Tile:     cmp.Or(os.Getenv("TILE"), "/boot/config/plugins/tollroll/tile.json"),
+		Rules:    cmp.Or(os.Getenv("RULES"), "/boot/config/plugins/tollroll/rules.json"),
 		Watch:    cmp.Or(os.Getenv("WATCH"), "/boot/config/plugins/tollroll/watch.json"),
 		Hub:      cmp.Or(os.Getenv("HUB"), "/boot/config/plugins/tollroll/hub.json"),
 		HubState: cmp.Or(os.Getenv("HUB_STATE"), "/boot/config/plugins/tollroll/hub-state.json"),
@@ -110,6 +113,8 @@ func run(ctx context.Context, cfg config) error {
 	go fort.Watch(ctx)
 	files := plugins.Files{Dir: cfg.Plugins}
 	b = board.New(plugins.Join(fort.Sources, fort.Reader(), files))
+	own := rules.Open(cfg.Rules)
+	b.Rule = own.Level
 	unraid := host.New(host.Options{
 		State: cfg.Watch,
 		Texts: func(lang string) map[string]string { return alert.LoadTexts(cfg.LangDir, lang) },
@@ -165,7 +170,7 @@ func run(ctx context.Context, cfg config) error {
 		return err
 	}
 	srv := &http.Server{
-		Handler: api.New(api.Deps{Board: b, Channels: ch, Texts: alertTexts, Fortress: fort, Prefs: prefs.Open(cfg.Tile), Router: unraid.RouterLog, Watch: unraid.Mark, Hub: hb.Settings(),
+		Handler: api.New(api.Deps{Board: b, Channels: ch, Texts: alertTexts, Fortress: fort, Prefs: prefs.Open(cfg.Tile), Router: unraid.RouterLog, Watch: unraid.Mark, Hub: hb.Settings(), Rules: own,
 			Advice: adv, Facts: facts}),
 		ReadHeaderTimeout: 5 * time.Second,
 	}

@@ -339,3 +339,22 @@ test('the log view says in its tooltip that its list picks the apps', () => {
   assert.equal(core.viewTitle(en, 't_v_map'), en.t_v_map);
   assert.equal(en.t_v_all, undefined);
 });
+
+test('the log search keeps the lines that hold every word and none behind a !', () => {
+  const lines = [
+    { text: 'Matrix: GET /sync 200', raw: 'synapse.access GET /_matrix/client/v3/sync' },
+    { text: 'Disk 3 spun down', raw: 'emhttpd: spinning down /dev/sdc' },
+    { text: 'Mover started' },
+    { text: 'Mover finished' }
+  ];
+  const keep = (q) => lines.filter(core.search(q)).map((l) => l.text);
+  assert.equal(core.search(''), null, 'an empty search keeps every line');
+  assert.equal(core.search('  ! '), null, 'a bare ! is no search');
+  assert.deepEqual(keep('mover'), ['Mover started', 'Mover finished']);
+  assert.deepEqual(keep('MOVER !finished'), ['Mover started']);
+  assert.deepEqual(keep('/dev/sd?'), ['Disk 3 spun down'], 'the raw line counts too');
+  assert.deepEqual(keep('get *sync'), ['Matrix: GET /sync 200']);
+  assert.deepEqual(keep('mover disk'), [], 'every word has to be there');
+  assert.deepEqual(keep('!mover'), ['Matrix: GET /sync 200', 'Disk 3 spun down']);
+  assert.deepEqual(keep('(sync'), [], 'a bracket is just a bracket');
+});

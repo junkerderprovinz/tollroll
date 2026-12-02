@@ -194,6 +194,15 @@ html:is(.Theme--white, .Theme--azure) .trs-hero { --trs-hero-sil: 30%; }
 .trs-saved-err { opacity: 1; color: var(--trs-err); }
 @media (prefers-reduced-motion: reduce) { .trs-saved { transition: none; } }
 .trs-field-err { margin: 6px 0 0; font-size: 13px; color: var(--trs-err); }
+
+/* A rule of the user's own: its words, the app it keeps to, its level, and
+   the button that removes it, on one line where there is room. The words take
+   what the two choices leave, whatever width the theme gives those. */
+.trs-rule { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px 0; }
+.trs-rule > input.trs-in { flex: 1 1 220px; width: auto; }
+.trs-rule > :not(input) { flex: none; }
+.trs-rule .trs-rule-del { padding: 7px 9px; }
+#trs-rules > .trs-sub { margin: 4px 0; }
 .trs-field-err:empty { display: none; }
 
 /* The Info tab's cards: the versions, the way to ask for help and the way to

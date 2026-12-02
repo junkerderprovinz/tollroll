@@ -127,6 +127,7 @@ type Host struct {
 	pluginLogs  map[string]string
 	savedAt     time.Time
 	dirty       bool
+	lastOf      map[string]int64
 }
 
 // entry is a line of the log as a key and its values, so it reads in the
@@ -142,6 +143,7 @@ type entry struct {
 	args  map[string]string
 	raw   string
 	subs  []string
+	count int
 }
 
 type lastWake struct {
@@ -403,14 +405,33 @@ func (h *Host) byDevice(dev string) (disk, bool) {
 // add appends e to the log, the routine lines apart so they cannot push the
 // others out, and returns it with its ID.
 func (h *Host) add(e entry) entry {
+	if e.quiet {
+		return h.put(&h.quiet, e, keepQuiet)
+	}
+	return h.put(&h.lines, e, keepLines)
+}
+
+// put appends e to l, keeping n, or counts it on the last entry when that is
+// the app's last line and says the same again.
+func (h *Host) put(l *[]entry, e entry, n int) entry {
+	if k := len(*l); k > 0 && (*l)[k-1].id == h.lastOf[e.app] && repeats((*l)[k-1], e) {
+		last := &(*l)[k-1]
+		e.id, e.count = last.id, max(last.count, 1)+1
+		*last = e
+		return e
+	}
 	h.seq++
 	e.id = h.seq
-	if e.quiet {
-		h.quiet = keep(append(h.quiet, e), keepQuiet)
-	} else {
-		h.lines = keep(append(h.lines, e), keepLines)
+	if h.lastOf == nil {
+		h.lastOf = map[string]int64{}
 	}
+	h.lastOf[e.app] = e.id
+	*l = keep(append(*l, e), n)
 	return e
+}
+
+func repeats(a, b entry) bool {
+	return a.app == b.app && a.level == b.level && a.key == b.key && len(a.subs) == 0 && len(b.subs) == 0 && board.Alike(a.raw, b.raw)
 }
 
 func keep(l []entry, n int) []entry {
@@ -773,7 +794,7 @@ func (h *Host) Lines(lang string) []board.Line {
 	}
 	for _, l := range sources {
 		for _, e := range l {
-			out = append(out, board.Line{ID: e.app + ":" + strconv.FormatInt(e.id, 10), At: e.at, App: e.app, Level: string(e.level), Text: say(tx, e), Raw: e.raw, Quiet: e.quiet})
+			out = append(out, board.Line{ID: e.app + ":" + strconv.FormatInt(e.id, 10), At: e.at, App: e.app, Level: string(e.level), Text: say(tx, e), Raw: e.raw, Quiet: e.quiet, Count: e.count})
 		}
 	}
 	return out

@@ -165,7 +165,7 @@ func TestAnIntrusionIsFlaggedOnceWhileItGoesOn(t *testing.T) {
 	n := 0
 	for _, l := range h.Lines("en") {
 		if l.App == Router && strings.Contains(l.Raw, "ET SCAN") {
-			n++
+			n += max(l.Count, 1)
 		}
 	}
 	if n != 3 {

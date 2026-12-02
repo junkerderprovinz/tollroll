@@ -89,6 +89,12 @@ $trs_rbtn = function ($brand, $name, $href) use ($trs_marks, $trs_e) {
           <h3 class="trs-h"><span id="trs-h-router"><?=$h('s_router')?></span><?=$trs_info('s_router_hint')?></h3>
           <div id="trs-router" role="status"></div>
         </section>
+
+        <section class="trs-card" aria-labelledby="trs-h-rules">
+          <h3 class="trs-h"><span id="trs-h-rules"><?=$h('s_rules')?></span><?=$trs_info('s_rules_hint')?></h3>
+          <div id="trs-rules"></div>
+        </section>
+        <div class="trs-foot"><span id="trs-g-saved" class="trs-saved" role="status"></span></div>
       </div>
 
       <div class="trs-pane" role="tabpanel" id="trs-pane-notify" aria-labelledby="trs-tab-notify" hidden>

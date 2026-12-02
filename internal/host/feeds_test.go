@@ -2,6 +2,7 @@ package host
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"slices"
@@ -186,5 +187,27 @@ func TestALineThatNamesItsOwnLevelKeepsIt(t *testing.T) {
 		if got := levelOf(msg); got != want {
 			t.Errorf("levelOf(%q) = %v, want %v", msg, got, want)
 		}
+	}
+}
+
+func TestAFloodOfOneLineTakesOnePlaceInTheLog(t *testing.T) {
+	s := newServer(t)
+	matrix := "dd" + strings64
+	container(t, s.root, matrix, "Matrix", `{}`)
+	var flood []string
+	for i := range keepFeed + 50 {
+		flood = append(flood, dockerLine(s.at.Add(time.Duration(i-keepFeed-60)*time.Second), fmt.Sprintf("GET /_matrix/client/v3/sync?since=s%d_4711 200 in 30.%03dsec", 1000+i, i)))
+	}
+	appendTo(t, s.root, "/var/lib/docker/containers/"+matrix+"/"+matrix+"-json.log", dockerLine(s.at.Add(-time.Hour), "Synapse now listening on port 8008"))
+	appendTo(t, s.root, "/var/lib/docker/containers/"+matrix+"/"+matrix+"-json.log", flood...)
+	last := s.at.Add(-11 * time.Second)
+	h := s.host(t)
+	s.look(h)
+	lines := of(h.Lines("en"), Containers)
+	if len(lines) != 2 || lines[0].Text != "Matrix: Synapse now listening on port 8008" || lines[1].Count != keepFeed+50 {
+		t.Fatalf("%+v", lines)
+	}
+	if !lines[1].At.Equal(last) {
+		t.Errorf("the folded line has the time of its last: %v", lines[1].At)
 	}
 }

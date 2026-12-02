@@ -12,6 +12,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"regexp"
 	"slices"
 	"strings"
 	"sync"
@@ -133,7 +134,7 @@ const (
 
 // Line is one line of the shared log. App is the key of its row. Raw is the
 // line a plain sentence explains, and Quiet marks a routine one the tile folds
-// away.
+// away. Count, above one, is how often the line came in a row, At the last.
 type Line struct {
 	ID    string    `json:"id"`
 	At    time.Time `json:"at"`
@@ -142,6 +143,7 @@ type Line struct {
 	Text  string    `json:"text"`
 	Raw   string    `json:"raw,omitempty"`
 	Quiet bool      `json:"quiet,omitempty"`
+	Count int       `json:"count,omitempty"`
 }
 
 // Board builds views. It is safe for concurrent use.
@@ -149,6 +151,9 @@ type Board struct {
 	// Local adds the rows and lines of the server TollRoll runs on. Set it
 	// before the first view.
 	Local Local
+	// Rule gives a line of app that holds text the level of the user's own
+	// rule, if one matches. Set it before the first view.
+	Rule func(app, text string) (level string, quiet, ok bool)
 
 	list   func() []Source
 	reader Reader
@@ -351,10 +356,57 @@ func (b *Board) build(srcs []Source, lang string, now time.Time) View {
 			v.Log = append(v.Log, Line{ID: src.ID + ":" + e.ID, At: e.At, App: keys[src.ID], Level: string(e.Level), Text: e.Text})
 		}
 	}
+	if b.Rule != nil {
+		for i, l := range v.Log {
+			level, quiet, ok := b.Rule(l.App, l.Raw)
+			if !ok {
+				level, quiet, ok = b.Rule(l.App, l.Text)
+			}
+			if ok {
+				v.Log[i].Level, v.Log[i].Quiet = level, quiet
+			}
+		}
+	}
 	slices.SortStableFunc(v.Log, func(a, b Line) int { return a.At.Compare(b.At) })
-	v.Log = newest(v.Log)
+	v.Log = newest(fold(v.Log))
 
 	return v
+}
+
+// fold makes a line that says what the last one of its app said, numbers
+// aside, part of that one, which moves to the newer place.
+func fold(log []Line) []Line {
+	last := map[string]int{}
+	gone := make([]bool, len(log))
+	for i, l := range log {
+		if j, ok := last[l.App]; ok && same(log[j], l) {
+			log[i].Count = max(log[j].Count, 1) + max(l.Count, 1)
+			gone[j] = true
+		}
+		last[l.App] = i
+	}
+	out := log[:0]
+	for i, l := range log {
+		if !gone[i] {
+			out = append(out, l)
+		}
+	}
+	return out
+}
+
+// counted are the numbers that change from one line to the next without
+// changing what it says: times, fractions and numbers of three digits or more,
+// such as a process ID or a duration. A disk's number of one or two digits
+// still counts.
+var counted = regexp.MustCompile(`[0-9]+(?:[.:,][0-9]+)+|[0-9]{3,}`)
+
+func same(a, b Line) bool {
+	return a.Level == b.Level && a.Quiet == b.Quiet && Alike(a.Text, b.Text)
+}
+
+// Alike reports whether two lines say the same, numbers that count up aside.
+func Alike(a, b string) bool {
+	return counted.ReplaceAllString(a, "#") == counted.ReplaceAllString(b, "#")
 }
 
 // newest keeps the latest maxLines of log, and of every app at least its

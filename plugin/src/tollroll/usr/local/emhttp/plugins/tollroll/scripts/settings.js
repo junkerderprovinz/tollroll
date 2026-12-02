@@ -217,16 +217,20 @@
 
   window.GlimFortressCard.mount(document.getElementById('trs-fort'), adapter, { lang: lang, app: { id: 'tollroll', name: 'TollRoll' } });
 
-  var savedEl = document.getElementById('trs-n-saved'), fade = 0;
-
-  function saved(ok, text) {
-    clearTimeout(fade);
-    savedEl.textContent = '';
-    savedEl.className = 'trs-saved ' + (ok ? 'trs-saved-ok' : 'trs-saved-err');
-    if (ok) savedEl.appendChild(glyph('IconCheck'));
-    savedEl.appendChild(document.createTextNode(text));
-    if (ok) fade = setTimeout(function () { savedEl.className = 'trs-saved'; }, 2200);
+  // savedIn shows in one place whether a change was kept: a tick for a
+  // moment, or a plain line that stays.
+  function savedIn(where) {
+    var fade = 0;
+    return function (ok, text) {
+      clearTimeout(fade);
+      where.textContent = '';
+      where.className = 'trs-saved ' + (ok ? 'trs-saved-ok' : 'trs-saved-err');
+      if (ok) where.appendChild(glyph('IconCheck'));
+      where.appendChild(document.createTextNode(text));
+      if (ok) fade = setTimeout(function () { where.className = 'trs-saved'; }, 2200);
+    };
   }
+  var saved = savedIn(document.getElementById('trs-n-saved'));
 
   /* The notification channels, in the card every plugin of the house shares.
    * The service answers a save with the channels as kept, secrets masked,
@@ -260,6 +264,7 @@
   };
   var levelsEl = document.getElementById('trs-levels');
   var hub = null;
+  var board = get('board&lang=' + encodeURIComponent(lang));
   [[H.from, 's_quiet_from'], [H.to, 's_quiet_to'], [H.at, 's_digest_at'], [H.until, 's_mute']].forEach(function (f) {
     window.GlimTimeField.enhance(f[0], { label: L[f[1]] });
   });
@@ -325,7 +330,83 @@
     hub = r;
     hub.apps = hub.apps || {};
     hubForm();
-    get('board&lang=' + encodeURIComponent(lang)).then(function (b) { drawLevels(b.apps || []); });
+    board.then(function (b) { drawLevels(b.apps || []); });
+  });
+
+  /* The user's own rules for the log. A rule counts once it has words, the
+   * first that matches a line wins, and every change is saved at once. */
+  var rulesEl = document.getElementById('trs-rules');
+  var savedRules = savedIn(document.getElementById('trs-g-saved'));
+  var rules = null, ruleApps = [];
+  var RULE_LEVELS = ['quiet', 'info', 'warn', 'error'];
+
+  function saveRules() {
+    var list = rules.filter(function (r) { return r.match.trim(); });
+    post('rules', { rules: list }).then(function (r) {
+      if (!r.rules) { savedRules(false, L.s_not_saved + ': ' + errorText(r.error)); return; }
+      savedRules(true, L.s_saved);
+    }, function () { savedRules(false, L.s_not_saved + ': ' + errorText('engine')); });
+  }
+
+  function option(sel, value, text) {
+    var o = el('option', '', text);
+    o.value = value;
+    sel.appendChild(o);
+  }
+
+  function drawRules(focusLast) {
+    rulesEl.textContent = '';
+    if (!rules.length) rulesEl.appendChild(el('p', 'trs-sub', L.s_rules_none));
+    rules.forEach(function (r, i) {
+      var row = el('div', 'trs-rule');
+      var words = el('input', 'trs-in');
+      words.type = 'text';
+      words.maxLength = 200;
+      words.spellcheck = false;
+      words.value = r.match;
+      words.placeholder = L.s_rule_match;
+      words.setAttribute('aria-label', L.s_rule_match);
+      words.addEventListener('change', function () { r.match = words.value; saveRules(); });
+      var app = el('select', 'trs-in trs-select');
+      app.setAttribute('aria-label', L.s_rule_app);
+      option(app, '', L.s_rule_any);
+      ruleApps.forEach(function (a) { option(app, a.key, a.name); });
+      if (r.app && !ruleApps.some(function (a) { return a.key === r.app; })) option(app, r.app, r.app);
+      app.value = r.app || '';
+      app.addEventListener('change', function () { r.app = app.value; saveRules(); });
+      var level = el('select', 'trs-in trs-select');
+      level.setAttribute('aria-label', L.s_rule_level);
+      RULE_LEVELS.forEach(function (lv) { option(level, lv, L['s_rule_' + lv]); });
+      level.value = r.level;
+      level.addEventListener('change', function () { r.level = level.value; saveRules(); });
+      var del = el('button', 'trs-btn trs-rule-del');
+      del.type = 'button';
+      del.title = L.s_rule_remove;
+      del.setAttribute('aria-label', L.s_rule_remove);
+      del.appendChild(glyph('IconTrash'));
+      del.addEventListener('click', function () {
+        rules.splice(i, 1);
+        drawRules();
+        saveRules();
+      });
+      [words, app, level, del].forEach(function (n) { row.appendChild(n); });
+      rulesEl.appendChild(row);
+      if (focusLast && i === rules.length - 1) words.focus();
+    });
+    var add = el('button', 'trs-btn', L.s_rule_add);
+    add.type = 'button';
+    add.addEventListener('click', function () {
+      rules.push({ match: '', app: '', level: 'quiet' });
+      drawRules(true);
+    });
+    rulesEl.appendChild(el('div', 'trs-tools')).appendChild(add);
+  }
+
+  Promise.all([get('rules'), board]).then(function (r) {
+    if (!r[0].rules) return;
+    rules = r[0].rules.map(function (x) { return { match: x.match, app: x.app || '', level: x.level }; });
+    ruleApps = (r[1].apps || []).map(function (a) { return { key: a.key, name: a.name }; });
+    drawRules();
   });
 
   /* The Version card. Where TollRoll's updates stand comes from Unraid's

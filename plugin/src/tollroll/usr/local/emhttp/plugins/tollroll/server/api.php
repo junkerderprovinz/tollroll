@@ -13,6 +13,7 @@
  *   GET  api.php?path=router                 -> GET  /api/router
  *   GET  api.php?path=hub                    -> GET  /api/hub
  *   GET  api.php?path=advice                 -> GET  /api/advice
+ *   GET  api.php?path=rules                  -> GET  /api/rules
  *   POST api.php  path=notify      data=JSON  -> PUT  /api/notify
  *   POST api.php  path=notify_test data=JSON  -> POST /api/notify/test
  *   POST api.php  path=join        data=JSON  -> POST /api/fortress/join
@@ -22,6 +23,7 @@
  *   POST api.php  path=hub         data=JSON  -> PUT  /api/hub
  *   POST api.php  path=advice_dismiss data=JSON -> POST /api/advice/dismiss
  *   POST api.php  path=watch       data=JSON  -> POST /api/watch
+ *   POST api.php  path=rules       data=JSON  -> PUT  /api/rules
  *
  * Notification secrets and the phrase go in through a POST and never come
  * back out: the service answers with channels whose tokens, passwords and
@@ -31,12 +33,13 @@
 $sock   = '/var/run/tollroll.sock';
 $reads  = ['board' => '/api/board', 'icons' => '/api/icons', 'notify' => '/api/notify', 'fortress' => '/api/fortress',
            'status' => '/api/fortress/status', 'tile' => '/api/tile', 'router' => '/api/router', 'hub' => '/api/hub',
-           'advice' => '/api/advice'];
+           'advice' => '/api/advice', 'rules' => '/api/rules'];
 $writes = ['notify' => ['PUT', '/api/notify'], 'notify_test' => ['POST', '/api/notify/test'],
            'join' => ['POST', '/api/fortress/join'], 'leave' => ['POST', '/api/fortress/leave'],
            'remove' => ['POST', '/api/fortress/remove'],
            'tile' => ['PUT', '/api/tile'], 'hub' => ['PUT', '/api/hub'],
-           'advice_dismiss' => ['POST', '/api/advice/dismiss'], 'watch' => ['POST', '/api/watch']];
+           'advice_dismiss' => ['POST', '/api/advice/dismiss'], 'watch' => ['POST', '/api/watch'],
+           'rules' => ['PUT', '/api/rules']];
 
 $fail = function ($code, $error) {
     http_response_code($code);

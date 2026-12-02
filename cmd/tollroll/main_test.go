@@ -150,7 +150,8 @@ func TestSettingsComeFromTheEnvironment(t *testing.T) {
 	cfg := configFromEnv()
 	if cfg.Socket != "/tmp/x.sock" || cfg.Notify != "/boot/config/plugins/tollroll/notify.json" ||
 		cfg.LangDir != "/usr/local/emhttp/plugins/tollroll/lang" || cfg.Dynamix != "/boot/config/plugins/dynamix/dynamix.cfg" ||
-		cfg.Fortress != "/boot/config/plugins/tollroll/fortress" || cfg.Tile != "/boot/config/plugins/tollroll/tile.json" {
+		cfg.Fortress != "/boot/config/plugins/tollroll/fortress" || cfg.Tile != "/boot/config/plugins/tollroll/tile.json" ||
+		cfg.Rules != "/boot/config/plugins/tollroll/rules.json" {
 		t.Fatalf("config %+v", cfg)
 	}
 }

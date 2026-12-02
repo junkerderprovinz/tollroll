@@ -21,6 +21,7 @@ import (
 	"github.com/junkerderprovinz/tollroll/internal/host"
 	"github.com/junkerderprovinz/tollroll/internal/hub"
 	"github.com/junkerderprovinz/tollroll/internal/prefs"
+	"github.com/junkerderprovinz/tollroll/internal/rules"
 )
 
 // fake answers for the members of the fortress by their ID.
@@ -71,6 +72,7 @@ func newEnv(t *testing.T) *env {
 	}
 	e.h = New(Deps{Board: b, Channels: ch, Texts: texts, Fortress: e.fort, Prefs: prefs.Open(filepath.Join(dir, "tile.json")),
 		Hub:    hub.OpenStore(filepath.Join(dir, "hub.json")),
+		Rules:  rules.Open(filepath.Join(dir, "rules.json")),
 		Advice: advisor.Open(filepath.Join(dir, "advice.json")),
 		Facts:  func() advisor.Facts { return advisor.Facts{Unraid: true, Containers: []string{"jellyfin"}} },
 		Watch: func(id, as, note string) error {
