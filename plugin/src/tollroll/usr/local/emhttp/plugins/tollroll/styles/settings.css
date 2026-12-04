@@ -256,10 +256,13 @@ html:is(.Theme--white, .Theme--azure) .trs-hero { --trs-hero-sil: 30%; }
 .trs-win-notes .trs-notes a { color: var(--nc-w-focus); }
 
 /* The Components card: a name with its (i) at the start, its number at the
-   end, which moves under the name when the card is too narrow for both. */
+   end, which moves under the name when the card is too narrow for both. A
+   part the kit brings names its licence in quiet text before the number. */
 .trs-vrows { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .trs-vrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; min-height: 44px; padding: 6px 0; }
 .trs-page .trs-vrow > .trs-ver { margin-inline-start: auto; }
+.trs-page .trs-vrow > .trs-lic { margin-inline-start: auto; color: var(--trs-dim); font-size: 13px; text-decoration: none; }
+.trs-page .trs-vrow > .trs-lic + .trs-ver { margin-inline-start: 0; }
 
 /* The give buttons, TowerTorch's README buttons unchanged: the mark and the
    name on a dark tile that takes the brand's colour under the pointer. */
@@ -340,9 +343,12 @@ html.tt-popups-on .trs-page .trs-tab:not([aria-selected="true"]):hover { backgro
   #trs-cfg a.trs-rbtn { color: var(--tt-text, #e6e6e6) !important; filter: none !important; }
   #trs-cfg a.trs-ver { color: inherit !important; text-decoration: none !important; }
   #trs-cfg a.trs-ver:focus-visible { color: var(--trs-focus) !important; }
+  #trs-cfg a.trs-lic { color: var(--trs-dim) !important; text-decoration: none !important; }
+  #trs-cfg a.trs-lic:focus-visible { color: var(--trs-focus) !important; }
   @media (hover: hover) {
     #trs-cfg .trs-rbtn-unit:hover a.trs-rbtn { color: var(--trs-give-ink) !important; }
     #trs-cfg a.trs-ver:hover { color: var(--trs-focus) !important; }
+    #trs-cfg a.trs-lic:hover { color: var(--trs-focus) !important; }
   }
   .content:has(#trs-cfg) > div.title { display: none !important; }
   #trs-cfg :is(.trs-tab, .trs-btn, .trs-switch):focus-visible {

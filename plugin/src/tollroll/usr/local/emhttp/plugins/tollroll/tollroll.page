@@ -24,6 +24,8 @@ if (preg_match('/<!ENTITY\s+version\s+"([^"]+)"/', (string)@file_get_contents('/
 $trs_glimstone = '5.0.4';
 $trs_u = include '/usr/local/emhttp/plugins/tollroll/include/update.php';
 $trs_update = $trs_u();
+$trs_p = include '/usr/local/emhttp/plugins/tollroll/include/components.php';
+$trs_parts = $trs_p();
 /* A version is plain text, never a button, and opens its project's newest
    release, so it never leads to a tag a later release folded away. A build
    that is not a release says so and links nowhere. */
@@ -173,6 +175,13 @@ $trs_rbtn = function ($brand, $name, $href) use ($trs_marks, $trs_e) {
               <span class="trs-name-i"><span class="trs-name">GlimStone</span><?=$trs_info('s_cc_design')?></span>
               <?=$trs_num($trs_glimstone, 'https://github.com/junkerderprovinz/glimstone')?>
             </li>
+            <?php foreach ($trs_parts as $trs_c): ?>
+            <li class="trs-vrow">
+              <span class="trs-name-i"><span class="trs-name"><?=$trs_e($trs_c['name'])?></span><?=$trs_info('s_cc_'.strtolower($trs_c['name']))?></span>
+              <a class="trs-lic" href="<?=$trs_e($trs_c['licenseUrl'])?>" target="_blank" rel="noopener noreferrer"><?=$trs_e($trs_c['license'])?></a>
+              <?=$trs_num($trs_c['version'], $trs_c['repoUrl'])?>
+            </li>
+            <?php endforeach; ?>
           </ul>
         </section>
 

@@ -204,7 +204,7 @@ test('Info names the GlimStone version the plugin is built on, and a version nev
   const { targets } = JSON.parse(fs.readFileSync(path.join(ROOT, '..', 'glimstone.json'), 'utf8'));
   assert.ok(targets.every((t) => t.version === '5.0.4'), 'glimstone.json pins every part to 5.0.4');
   assert.ok(page.includes(`$trs_glimstone = '${targets[0].version}';`), `Info does not name GlimStone ${targets[0].version}`);
-  assert.equal((page.match(/<\?=\$trs_num\(/g) || []).length, 2, 'the app and GlimStone show their number through $trs_num');
+  assert.equal((page.match(/<\?=\$trs_num\(/g) || []).length, 3, 'the app, GlimStone and the parts the kit brings show their number through $trs_num');
   assert.doesNotMatch(page, /class="[^"]*(button|trs-btn)[^"]*trs-ver/, 'a version is plain text');
   const css = read('styles', 'settings.css');
   const rest = /\.trs-page a\.trs-ver \{([^}]*)\}/.exec(css);
@@ -254,6 +254,66 @@ test("the Version and Components cards speak every language with GlimStone's wor
       assert.ok(t[k], `${l}: ${k}`);
       if (blanks[k]) assert.ok(t[k].includes(blanks[k]), `${l}: ${k} keeps ${blanks[k]}`);
     }
+  }
+});
+
+test('the Components card lists Yggdrasil and age from the service, each with its licence and an (i) in every language', () => {
+  const page = read('tollroll.page');
+  assert.match(page, /\$trs_p = include '\/usr\/local\/emhttp\/plugins\/tollroll\/include\/components\.php';\n\$trs_parts = \$trs_p\(\);/);
+  const card = page.slice(page.indexOf('id="trs-h-components"'), page.indexOf('id="trs-h-help"'));
+  assert.match(card, /foreach \(\$trs_parts as \$trs_c\)/);
+  assert.match(card, /\$trs_num\(\$trs_c\['version'\], \$trs_c\['repoUrl'\]\)/);
+  assert.match(card, /<a class="trs-lic" href="<\?=\$trs_e\(\$trs_c\['licenseUrl'\]\)\?>" target="_blank" rel="noopener noreferrer"><\?=\$trs_e\(\$trs_c\['license'\]\)\?><\/a>/);
+  assert.match(card, /'s_cc_'\.strtolower\(\$trs_c\['name'\]\)/);
+  const en = JSON.parse(read('lang', 'en.json'));
+  const de = JSON.parse(read('lang', 'de.json'));
+  assert.equal(en.s_cc_yggdrasil, 'Used when devices connect directly through your own relay.');
+  assert.equal(de.s_cc_yggdrasil, 'Wird genutzt, wenn Geräte über dein eigenes Relay direkt verbunden werden.');
+  assert.equal(en.s_cc_age, 'Seals calls for the device they are meant for, with post-quantum keys.');
+  assert.equal(de.s_cc_age, 'Versiegelt Aufrufe für das Gerät, für das sie bestimmt sind, mit post-quanten-sicheren Schlüsseln.');
+  for (const l of LANGS) {
+    const tr = JSON.parse(read('lang', l + '.json'));
+    for (const k of ['s_cc_yggdrasil', 's_cc_age']) {
+      assert.ok(tr[k], `${l}: ${k}`);
+      if (l !== 'en') assert.notEqual(tr[k], en[k], `${l}: ${k} is translated`);
+    }
+  }
+  const css = read('styles', 'settings.css');
+  assert.match(css, /\.trs-page \.trs-vrow > \.trs-lic \{[^}]*margin-inline-start: auto;/);
+  assert.match(css, /\.trs-page \.trs-vrow > \.trs-lic \+ \.trs-ver \{ margin-inline-start: 0; \}/);
+});
+
+test('the service names the components, and a service that does not answer leaves only GlimStone', async (t) => {
+  if (spawnSync('php', ['-v']).error) {
+    if (process.env.CI) assert.fail('php is not installed');
+    t.skip('php is not installed');
+    return;
+  }
+  const parts = (sock) => {
+    const code = `$C = include ${JSON.stringify(path.join(PLUGIN, 'include', 'components.php'))}; echo json_encode($C(${JSON.stringify(sock)}));`;
+    return new Promise((resolve, reject) => {
+      require('node:child_process').execFile('php', ['-r', code], { encoding: 'utf8' }, (err, out, stderr) => (err ? reject(new Error(stderr || err.message)) : resolve(JSON.parse(out))));
+    });
+  };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'trs-parts-'));
+  assert.deepEqual(await parts(path.join(dir, 'none.sock')), []);
+  if (process.platform === 'win32') {
+    fs.rmSync(dir, { recursive: true, force: true });
+    t.skip('a unix socket for PHP needs Linux');
+    return;
+  }
+  const sock = path.join(dir, 'tollroll.sock');
+  const age = { name: 'age', version: 'v1.4.0', build: 'v1.4.0', repoUrl: 'https://github.com/FiloSottile/age', license: 'BSD-3-Clause', licenseUrl: 'https://github.com/FiloSottile/age/blob/main/LICENSE', hint: { en: 'x' } };
+  const srv = require('node:http').createServer((req, res) => {
+    res.setHeader('Content-Type', 'application/json');
+    res.end(req.url === '/api/components' ? JSON.stringify({ components: [age, { name: 'half' }] }) : '{}');
+  });
+  await new Promise((resolve) => srv.listen(sock, resolve));
+  try {
+    assert.deepEqual(await parts(sock), [{ name: 'age', version: 'v1.4.0', repoUrl: age.repoUrl, license: age.license, licenseUrl: age.licenseUrl }]);
+  } finally {
+    srv.close();
+    fs.rmSync(dir, { recursive: true, force: true });
   }
 });
 

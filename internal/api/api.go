@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"regexp"
 
+	"github.com/junkerderprovinz/parleyport/kit/components"
 	"github.com/junkerderprovinz/parleyport/kit/group"
 	"github.com/junkerderprovinz/parleyport/kit/notify"
 
@@ -92,6 +93,7 @@ func New(d Deps) http.Handler {
 	mux.HandleFunc("POST /api/advice/dismiss", h.dismiss)
 	mux.HandleFunc("GET /api/rules", h.ownRules)
 	mux.HandleFunc("PUT /api/rules", h.setRules)
+	mux.HandleFunc("GET /api/components", h.components)
 	return mux
 }
 
@@ -117,6 +119,12 @@ func (h *handler) dismiss(w http.ResponseWriter, r *http.Request) {
 	default:
 		h.suggestions(w, r)
 	}
+}
+
+// components lists what the kit brings into this build, for the Components
+// card on the Info tab.
+func (h *handler) components(w http.ResponseWriter, _ *http.Request) {
+	writeJSON(w, http.StatusOK, map[string][]components.Component{"components": components.List()})
 }
 
 func (h *handler) ownRules(w http.ResponseWriter, _ *http.Request) {
