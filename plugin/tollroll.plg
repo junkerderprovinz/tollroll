@@ -3,7 +3,7 @@
   <!ENTITY name      "tollroll">
   <!ENTITY slug      "tollroll">
   <!ENTITY author    "Junker der Provinz">
-  <!ENTITY version   "1.2.6">
+  <!ENTITY version   "1.2.7">
   <!ENTITY launch    "Settings/tollroll">
   <!ENTITY gitURL    "https://raw.githubusercontent.com/junkerderprovinz/tollroll/main/plugin">
   <!ENTITY pluginURL "&gitURL;/&slug;.plg">
@@ -241,7 +241,7 @@ find &plgPath; -maxdepth 1 -name '*.txz' ! -name '&txz;' -delete 2>/dev/null || 
      dropped. -->
 <FILE Name="&plgPath;/&txz;" Run="/sbin/upgradepkg --install-new --reinstall">
   <URL>&pkgURL;/&txz;</URL>
-  <SHA256>3e68bdbd151168f6cf1325c6fb511186bceae4801d0aac8268fbd5b2545fb251</SHA256>
+  <SHA256>065c659aa59e8d96664da6dc29a5237ca75ef293066a5502211a967e1f304991</SHA256>
 </FILE>
 
 <!-- Post-install: start the service. It runs on every boot as well, since
