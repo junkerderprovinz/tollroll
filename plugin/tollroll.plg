@@ -33,6 +33,16 @@ One dashboard tile for the apps of your fortress: a row per app with how it is
 doing, and one log with the lines of all of them, filtered by a click. It joins
 the fortress with its phrase and reads the status report every member serves.
 
+### 1.2.8
+Fortresses that meet on the project relay link up over Yggdrasil, and two connection fixes come along with ParleyPort 1.4.7.
+
+✨ **Added**
+- **Fortresses on the project relay link up over Yggdrasil.** TollRoll and the other apps of your fortress find direct paths to each other there too, as they already did on a relay of your own.
+
+🐛 **Fixed**
+- **A busy app stays on the relay.** An app that sent many calls to a device that had just left could get dropped from the relay. It is only slowed down now.
+- **The connection comes back faster after a restart.**
+
 ### 1.2.7
 Calls between TollRoll and the other apps of your fortress travel sealed with age, and the Components card lists age and Yggdrasil.
 
