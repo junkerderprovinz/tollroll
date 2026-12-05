@@ -3,13 +3,13 @@
     {
       "name": "plugin",
       "mode": "port",
-      "version": "5.0.4",
+      "version": "5.0.5",
       "versionFile": "plugin/src/tollroll/usr/local/emhttp/plugins/tollroll/tollroll.page"
     },
     {
       "name": "fortress card",
       "mode": "copy",
-      "version": "5.0.4",
+      "version": "5.0.5",
       "files": [
         {
           "from": "packages/core/vanilla/fortress-card.css",
