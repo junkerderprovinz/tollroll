@@ -33,6 +33,12 @@ One dashboard tile for the apps of your fortress: a row per app with how it is
 doing, and one log with the lines of all of them, filtered by a click. It joins
 the fortress with its phrase and reads the status report every member serves.
 
+### 1.2.9
+TollRoll is built on GlimStone 5.0.5.
+
+🎨 **Design**
+- **Built on GlimStone 5.0.5.**
+
 ### 1.2.8
 Fortresses that meet on the project relay link up over Yggdrasil, and two connection fixes come along with ParleyPort 1.4.7.
 
