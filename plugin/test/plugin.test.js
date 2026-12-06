@@ -267,8 +267,8 @@ test('the Components card lists Yggdrasil and age from the service, each with it
   assert.match(card, /'s_cc_'\.strtolower\(\$trs_c\['name'\]\)/);
   const en = JSON.parse(read('lang', 'en.json'));
   const de = JSON.parse(read('lang', 'de.json'));
-  assert.equal(en.s_cc_yggdrasil, 'Used when devices connect directly through your own relay.');
-  assert.equal(de.s_cc_yggdrasil, 'Wird genutzt, wenn Geräte über dein eigenes Relay direkt verbunden werden.');
+  assert.equal(en.s_cc_yggdrasil, "Connects a group's devices directly where the network allows, on the project relay and on your own.");
+  assert.equal(de.s_cc_yggdrasil, 'Verbindet die Geräte einer Gruppe direkt, wo das Netz es zulässt, am Projekt-Relay und an deinem eigenen.');
   assert.equal(en.s_cc_age, 'Seals calls for the device they are meant for, with post-quantum keys.');
   assert.equal(de.s_cc_age, 'Versiegelt Aufrufe für das Gerät, für das sie bestimmt sind, mit post-quanten-sicheren Schlüsseln.');
   for (const l of LANGS) {

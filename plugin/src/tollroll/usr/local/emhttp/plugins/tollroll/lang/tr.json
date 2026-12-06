@@ -172,7 +172,7 @@
   "s_cc_title": "Bileşenler",
   "s_cc_hint": "{app} uygulamasının oluştuğu ya da beraberinde getirdiği her şey, sürümüyle.",
   "s_cc_design": "Tasarım sistemi",
-  "s_cc_yggdrasil": "Cihazlar kendi rölen üzerinden doğrudan bağlandığında kullanılır.",
+  "s_cc_yggdrasil": "Ağın izin verdiği yerde bir grubun cihazlarını doğrudan bağlar, projenin relay'inde de kendi relay'inde de.",
   "s_cc_age": "Çağrıları, kuantum sonrası anahtarlarla gidecekleri cihaz için mühürler.",
   "s_help": "Yardım",
   "s_help_body": "Sorun, dilek ya da öneri mi var? GitHub'da bir issue açabilir ya da Discord'a uğrayıp merhaba diyebilirsin.",
