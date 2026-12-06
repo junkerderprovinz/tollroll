@@ -33,8 +33,8 @@ One dashboard tile for the apps of your fortress: a row per app with how it is
 doing, and one log with the lines of all of them, filtered by a click. It joins
 the fortress with its phrase and reads the status report every member serves.
 
-### 1.2.10
-A newcomer joins your fortress right away even when another member leaves at the same moment, and the Yggdrasil hint names the project relay.
+### 1.3.0
+TollRoll 1.3.0 brings the changes of 1.2.10 to every server. Unraid compares plugin versions as text and took 1.2.10 for older than 1.2.9, so it never offered that update.
 
 🐛 **Fixed**
 - **A join no longer stalls when a member leaves.** If a member left the fortress while it was being asked about a newcomer, the join hung for about 15 seconds, and every join behind it waited too. ParleyPort 1.4.9 lets the answer through straight away.
