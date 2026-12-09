@@ -2,7 +2,7 @@ module github.com/junkerderprovinz/tollroll
 
 go 1.26.10
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require github.com/junkerderprovinz/parleyport v1.4.9
 
