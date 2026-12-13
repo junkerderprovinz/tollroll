@@ -111,7 +111,7 @@
 
   function drawAdvice(list) {
     adviceEl.textContent = '';
-    if (!list.length) { adviceEl.appendChild(el('p', 'trs-prose', L.a_none)); return; }
+    if (!list.length) { adviceEl.appendChild(window.TollRollArt.empty('advice', L.a_none)); return; }
     list.forEach(function (s) {
       var row = el('div', 'trs-row');
       var lbl = el('div', 'trs-lbl');
@@ -356,7 +356,7 @@
 
   function drawRules(focusLast) {
     rulesEl.textContent = '';
-    if (!rules.length) rulesEl.appendChild(el('p', 'trs-sub', L.s_rules_none));
+    if (!rules.length) rulesEl.appendChild(window.TollRollArt.empty('rules', L.s_rules_none));
     rules.forEach(function (r, i) {
       var row = el('div', 'trs-rule');
       var words = el('input', 'trs-in');

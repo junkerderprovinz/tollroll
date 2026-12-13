@@ -36,8 +36,10 @@ $mytiles['tollroll']['column2'] = <<<EOT
 </tbody>
 EOT;
 ?>
+<link rel="stylesheet" href="<?autov('/plugins/tollroll/styles/glim-art.css')?>">
 <link rel="stylesheet" href="<?autov('/plugins/tollroll/styles/tile.css')?>">
 <script>window.TRL_T = <?=json_encode($trl_js, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)?>; window.TRL_LANG = <?=json_encode(preg_match('/^[a-z]{2}$/', $trl_lang) ? $trl_lang : 'en')?>;</script>
 <script src="<?autov('/plugins/tollroll/scripts/glyphs.js')?>"></script>
 <script src="<?autov('/plugins/tollroll/scripts/tollroll-core.js')?>"></script>
+<script src="<?autov('/plugins/tollroll/scripts/art.js')?>"></script>
 <script src="<?autov('/plugins/tollroll/scripts/tile.js')?>"></script>
