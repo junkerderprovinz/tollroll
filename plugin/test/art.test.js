@@ -20,8 +20,9 @@ test('every picture is a house picture whose parts come in by layer, the ground 
     assert.ok(parts.every((m) => !m[3] || /^glim-art-l[1-7]$/.test(m[3])), kind + ': a part carries only its layer');
     const layers = parts.map((m) => (m[3] ? +m[3].slice(-1) : 0));
     assert.deepEqual(layers, [...layers].sort((a, b) => a - b), kind + ': the layers rise');
-    assert.match(svg, /data-part="mote"[^>]*><g class="glim-art-pop"><g class="glim-art-orbit"><circle/, kind + ': its round spark circles in place');
-    assert.doesNotMatch(svg, /glim-art-orbit-keep|glim-art-orbit"><g class="glim-art-(turn|pop)/, kind + ': nothing inside the orbit turns');
+    assert.match(svg, /glim-art-pop glim-art-(idle|twinkle)/, kind + ' keeps moving once it has landed');
+    assert.doesNotMatch(svg, /data-part="mote/, kind + ' has no stray spark');
+    if (/data-part="seal"/.test(svg)) assert.match(svg, /data-part="glint-1"[^>]*><g class="glim-art-pop glim-art-twinkle">/, kind + ': glints twinkle beside its seal');
     assert.doesNotMatch(svg, /<svg[^>]*>[\s\S]*<svg/, kind + ' nests no svg');
   }
 });
@@ -100,4 +101,6 @@ test('every motion level answers every picture dial, inside the reduced-motion g
   assert.doesNotMatch(css, /data-tt-motion="(wild|storm)"/, 'no rule names a lively level');
   assert.match(css, /html:not\(\[data-tt-motion="off"\]\) \.glim-art \.glim-art-orbit \{[^}]*animation: glim-art-orbit [^;]*infinite/, 'a spark circles until off');
   assert.doesNotMatch(css, /orbit-keep/);
+  assert.match(css, /html:not\(\[data-tt-motion="off"\]\) \.glim-art \.glim-art-pop\.glim-art-twinkle \{[^}]*glim-art-twinkle [^,;]*infinite/, 'a glint twinkles until off');
+  assert.match(css, /html:not\(\[data-tt-motion="off"\]\) \.glim-empty-art \.glim-art \.glim-art-pop\.glim-art-idle \{[^}]*--art-idle-x: 14px/, 'a small picture idles far enough to be seen');
 });
