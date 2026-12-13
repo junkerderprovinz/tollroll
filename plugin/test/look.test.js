@@ -58,14 +58,6 @@ test('a device on the map and a button in the status window stand on a fill, wit
   assert.match(btn, /background:color-mix\(in srgb,currentColor 10%,transparent\)/);
 });
 
-test("the tile in no fortress shows its glyph bare, in the quiet text's colour", () => {
-  const gl = rule(read('styles', 'tile.css'), '.trl-empty-gl');
-  assert.match(gl, /background:none/);
-  assert.match(gl, /color:var\(--tt-text-dim,var\(--alt-text-color,#8d8d8d\)\)/);
-  assert.match(rule(read('styles', 'tile.css'), '.trl-empty-gl svg'), /width:20px;height:20px/);
-  assert.doesNotMatch(read('styles', 'tile.css'), /\.trl-empty-gl\{[^}]*border-radius/);
-});
-
 test("with TowerTorch a row's state keeps its words quiet and gives its colour to the dot, read from TowerTorch's state tokens", () => {
   const tile = read('styles', 'tile.css');
   assert.match(tile, /html\.tt-popups-on \.trl,html\.tt-popups-on \.trl-dlg-back\{--trl-ok:var\(--tt-ok,#2f9e5b\);--trl-warn:var\(--tt-warn,#d97a1c\);--trl-fail:var\(--tt-err,#d64545\);--trl-idle:var\(--tt-info,#4a8fd9\);--trl-off:var\(--tt-text-dim,#8a8a8a\)\}/);

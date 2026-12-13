@@ -8,7 +8,7 @@
   else start();
 })(function () {
   'use strict';
-  var C = window.TollRollCore, L = window.TRL_T || {}, lang = window.TRL_LANG || 'en';
+  var C = window.TollRollCore, Art = window.TollRollArt, L = window.TRL_T || {}, lang = window.TRL_LANG || 'en';
   var root = document.getElementById('trl');
   if (!C || !root) return;
 
@@ -320,7 +320,8 @@
   }
 
   function drawLog(lines, one) {
-    if (!lines.length) { note(wanted ? L.t_nofind : view.apps.length ? L.t_nolog : L.t_empty); return; }
+    if (!lines.length && wanted) { note(L.t_nofind); return; }
+    if (!lines.length) { logEl.textContent = ''; logEl.appendChild(Art.empty('log', view.apps.length ? L.t_nolog : L.t_empty)); return; }
     var apps = byKey();
     var now = new Date();
     logEl.classList.toggle('trl-dated', lines.some(function (l) { return new Date(l.at).toDateString() !== now.toDateString(); }));
@@ -403,7 +404,7 @@
     map.appendChild(wires);
     var here = el('div', 'trl-here'), others = el('div', 'trl-devs');
     devices.forEach(function (d) { (d.here ? here : others).appendChild(device(d)); });
-    if (devices.length < 2) others.appendChild(el('p', 'trl-note', L.t_alone));
+    if (devices.length < 2) others.appendChild(Art.empty('alone', L.t_alone));
     map.appendChild(here);
     map.appendChild(others);
     mapBox.appendChild(map);
@@ -560,7 +561,7 @@
     openBox.textContent = '';
     openBox.appendChild(el('h4', 'trl-open-h', L.t_open_title));
     var groups = C.openPoints(view.apps, L, lang);
-    if (!groups.length) openBox.appendChild(el('p', 'trl-note', L.t_open_none));
+    if (!groups.length) openBox.appendChild(Art.empty('open', L.t_open_none));
     groups.forEach(function (g) {
       var hd = el('div', 'trl-open-app');
       hd.appendChild(mark(g.app, true));
@@ -595,11 +596,8 @@
   function drawEmpty() {
     emptyEl.textContent = '';
     var removed = fort && fort.removedHere;
-    emptyEl.appendChild(glyph('IconFortress', 'trl-empty-gl'));
-    var text = el('div', 'trl-empty-text');
-    text.appendChild(el('b', '', removed ? L.t_removed_title : L.t_join_title));
-    text.appendChild(el('span', '', removed ? L.t_removed_text : L.t_join_text));
-    emptyEl.appendChild(text);
+    emptyEl.appendChild(Art.empty('fortress', removed ? L.t_removed_title : L.t_join_title));
+    if (removed) emptyEl.appendChild(el('p', 'trl-empty-text', L.t_removed_text));
     var a = el('a', 'trl-btn trl-btn-primary');
     a.href = '/Settings/tollroll';
     a.appendChild(glyph('IconGear'));

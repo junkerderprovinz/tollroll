@@ -49,6 +49,7 @@ $trs_rbtn = function ($brand, $name, $href) use ($trs_marks, $trs_e) {
   return '<span class="trs-rbtn-unit trs-tile-'.$brand.'"><a class="trs-rbtn" href="'.$trs_e($href).'" target="_blank" rel="noopener noreferrer" aria-label="'.$trs_e($name).'">'.$inner.'</a><span class="trs-rbtn-sheen"></span></span>';
 };
 ?>
+<link rel="stylesheet" href="<?autov('/plugins/tollroll/styles/glim-art.css')?>">
 <link rel="stylesheet" href="<?autov('/plugins/tollroll/styles/settings.css')?>">
 <link rel="stylesheet" href="<?autov('/plugins/tollroll/styles/fortress-card.css')?>">
 <link rel="stylesheet" href="<?autov('/plugins/tollroll/styles/notify-card.css')?>">
@@ -231,4 +232,5 @@ $trs_rbtn = function ($brand, $name, $href) use ($trs_marks, $trs_e) {
 <script src="<?autov('/plugins/tollroll/scripts/notify-card.js')?>"></script>
 <script src="<?autov('/plugins/tollroll/scripts/time-field.js')?>"></script>
 <script src="<?autov('/plugins/tollroll/scripts/release-notes.js')?>"></script>
+<script src="<?autov('/plugins/tollroll/scripts/art.js')?>"></script>
 <script src="<?autov('/plugins/tollroll/scripts/settings.js')?>"></script>
