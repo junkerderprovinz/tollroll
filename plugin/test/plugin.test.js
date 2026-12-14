@@ -462,7 +462,7 @@ test('the dot before What\'s new stays grey, since TollRoll marks no changes', (
 test("an app's row in the picker lights in the accent, and its ticked box turns over", () => {
   const tile = read('styles', 'tile.css');
   const lit = '.trl-pick-item:is(:hover,:has(input:focus-visible))';
-  const rule = (sel) => (new RegExp(sel.replace(/[.()[\]:+]/g, '\\$&') + '\\{([^}]*)\\}').exec(tile) || [])[1] || '';
+  const rule = (sel) => (new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\{([^}]*)\\}').exec(tile) || [])[1] || '';
   assert.match(rule(lit), /background:var\(--tt-accent-raised-dark,var\(--tt-accent,#f4c63d\)\);color:var\(--tt-accent-text,#161616\)/);
   assert.match(rule(lit + ' input:checked + .trl-check'), /background:currentColor/);
   assert.match(rule(lit + ' input:checked + .trl-check svg'), /color:var\(--tt-accent-raised-dark,var\(--tt-accent,#f4c63d\)\)/);
