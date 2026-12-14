@@ -144,7 +144,6 @@
   "t_map_hint": "Clique sur une app pour voir son journal.",
   "t_alone": "Aucun autre appareil n'a encore rejoint la forteresse.",
   "t_join_title": "Rejoins ta forteresse avec sa phrase",
-  "t_join_text": "Chaque app de ta forteresse s'affiche alors ici, avec son état et son journal.",
   "t_removed_title": "TollRoll a été retiré de la forteresse",
   "t_removed_text": "Un autre membre a retiré TollRoll. La phrase actuelle te permet de revenir.",
   "s_not_saved": "non enregistré",

@@ -139,7 +139,6 @@
   "t_map_hint": "Klicka på en app för att se dess logg.",
   "t_alone": "Ingen annan enhet har gått med i fästningen än.",
   "t_join_title": "Gå med med din fästnings fras",
-  "t_join_text": "Då visas varje app i din fästning här, med sin status och sin logg.",
   "t_removed_title": "TollRoll togs bort från fästningen",
   "t_removed_text": "En annan medlem tog bort TollRoll. Med den aktuella frasen kommer du tillbaka.",
   "s_not_saved": "inte sparad",

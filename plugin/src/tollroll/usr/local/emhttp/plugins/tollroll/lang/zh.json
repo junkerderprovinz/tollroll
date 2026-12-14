@@ -134,7 +134,6 @@
   "t_map_hint": "点击应用可查看它的日志。",
   "t_alone": "还没有其他设备加入堡垒。",
   "t_join_title": "用口令加入你的堡垒",
-  "t_join_text": "加入后，你的堡垒中的每个应用都会显示在这里，附带状态和日志。",
   "t_removed_title": "TollRoll 已被移出堡垒",
   "t_removed_text": "另一位成员将 TollRoll 移出了。用当前口令可以重新加入。",
   "s_not_saved": "未保存",

@@ -134,7 +134,6 @@
   "t_map_hint": "앱을 클릭하면 로그를 볼 수 있습니다.",
   "t_alone": "아직 요새에 참여한 다른 기기가 없습니다.",
   "t_join_title": "요새의 문구로 참여하기",
-  "t_join_text": "그러면 요새의 모든 앱이 상태와 로그와 함께 여기에 표시됩니다.",
   "t_removed_title": "TollRoll이 요새에서 제거되었습니다",
   "t_removed_text": "다른 구성원이 TollRoll을 내보냈습니다. 현재 문구가 있으면 다시 들어올 수 있습니다.",
   "s_not_saved": "저장 안 됨",

@@ -139,7 +139,6 @@
   "t_map_hint": "Ein Klick auf eine App zeigt ihr Log.",
   "t_alone": "Noch ist kein anderes Gerät in der Festung.",
   "t_join_title": "Mit der Phrase deiner Festung beitreten",
-  "t_join_text": "Dann erscheint hier jede App deiner Festung, mit ihrem Zustand und ihrem Log.",
   "t_removed_title": "TollRoll wurde aus der Festung herausgenommen",
   "t_removed_text": "Ein anderes Mitglied hat TollRoll herausgenommen. Mit der aktuellen Phrase kommst du wieder hinein.",
   "s_not_saved": "nicht gespeichert",
