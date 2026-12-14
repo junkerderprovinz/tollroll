@@ -139,7 +139,6 @@
   "t_map_hint": "Kattints egy alkalmazásra a naplója megtekintéséhez.",
   "t_alone": "Még egyetlen másik eszköz sem csatlakozott az erődhöz.",
   "t_join_title": "Csatlakozz az erődödhöz a jelmondattal",
-  "t_join_text": "Ezután az erődöd minden alkalmazása itt jelenik meg, az állapotával és a naplójával.",
   "t_removed_title": "A TollRoll kikerült az erődből",
   "t_removed_text": "Egy másik tag kivette a TollRollt. Az aktuális jelmondattal visszajöhetsz.",
   "s_not_saved": "nincs mentve",

@@ -139,7 +139,6 @@
   "t_map_hint": "Klikk på en app for å se loggen.",
   "t_alone": "Ingen annen enhet har blitt med i festningen ennå.",
   "t_join_title": "Bli med med frasen til festningen din",
-  "t_join_text": "Da vises hver app i festningen din her, med status og logg.",
   "t_removed_title": "TollRoll ble fjernet fra festningen",
   "t_removed_text": "Et annet medlem tok TollRoll ut. Med den gjeldende frasen kommer du inn igjen.",
   "s_not_saved": "ikke lagret",

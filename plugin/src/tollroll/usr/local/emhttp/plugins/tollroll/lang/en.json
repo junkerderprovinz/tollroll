@@ -139,7 +139,6 @@
   "t_map_hint": "Click an app to see its log.",
   "t_alone": "No other device has joined the fortress yet.",
   "t_join_title": "Join with the phrase of your fortress",
-  "t_join_text": "Then every app of your fortress shows up here, with its state and its log.",
   "t_removed_title": "TollRoll was removed from the fortress",
   "t_removed_text": "Another member took TollRoll out. Enter the current phrase to come back in.",
   "s_not_saved": "not saved",
