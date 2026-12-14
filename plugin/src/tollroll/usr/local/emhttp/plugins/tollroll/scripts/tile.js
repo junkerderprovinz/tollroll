@@ -109,7 +109,9 @@
   var mapBox = el('div', 'trl-mapbox');
   var openBox = el('div', 'trl-openbox');
   var emptyEl = el('div', 'trl-empty');
-  [rowsEl, logBox, mapBox, openBox, emptyEl].forEach(function (n) { root.appendChild(n); });
+  var noAppsEl = el('div', 'trl-noapps');
+  noAppsEl.hidden = true;
+  [rowsEl, noAppsEl, logBox, mapBox, openBox, emptyEl].forEach(function (n) { root.appendChild(n); });
   var advice = [];
 
   // A logo goes in as an img only, never into the DOM as markup, so nothing
@@ -716,6 +718,8 @@
 
     show(emptyEl, lay.join);
     show(rowsEl, lay.rows);
+    show(noAppsEl, lay.noApps);
+    if (lay.noApps && !noAppsEl.firstChild) noAppsEl.appendChild(Art.empty('apps', L.t_empty));
     show(logBox, lay.log);
     show(logHead, v === 'log');
     show(mapBox, lay.map);

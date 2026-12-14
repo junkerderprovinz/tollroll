@@ -272,6 +272,14 @@ test('in a fortress the views start with the log, and a view of everything saved
   assert.deepEqual([apps.rows, apps.log, apps.apps.map((a) => a.key)], [true, false, ['alpha']]);
   const map = core.layout(view, { joined: true }, 'map');
   assert.deepEqual([map.rows, map.log, map.map], [false, false, true]);
+  assert.equal(apps.noApps, false);
+});
+
+test('the apps view of a fortress where no other app reports yet shows its empty picture', () => {
+  const view = { apps: [app({ key: 'unraid', name: 'Unraid', local: true })], log: [] };
+  const l = core.layout(view, { joined: true }, 'apps');
+  assert.deepEqual([l.view, l.rows, l.noApps], ['apps', false, true]);
+  assert.equal(core.layout(view, { joined: true }, 'log').noApps, false);
 });
 
 test('the settings say whether the router log arrives and from whom', () => {
