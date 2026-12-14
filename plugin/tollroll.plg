@@ -33,6 +33,12 @@ One dashboard tile for the apps of your fortress: a row per app with how it is
 doing, and one log with the lines of all of them, filtered by a click. It joins
 the fortress with its phrase and reads the status report every member serves.
 
+### 1.3.2
+A fix in the test suite. TollRoll itself works as in 1.3.1.
+
+🐛 **Fixed**
+- **A test escapes every pattern character.** The test that reads the picker's styles turned a selector into a pattern without escaping every special character, so a selector with a backslash would have matched the wrong rule.
+
 ### 1.3.1
 Every empty card in TollRoll shows a picture of what is missing, in GlimStone's house style, and the apps view raises a flag while no app of your fortress reports yet.
 
