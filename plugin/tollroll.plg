@@ -33,6 +33,18 @@ One dashboard tile for the apps of your fortress: a row per app with how it is
 doing, and one log with the lines of all of them, filtered by a click. It joins
 the fortress with its phrase and reads the status report every member serves.
 
+### 1.3.1
+Every empty card in TollRoll shows a picture of what is missing, in GlimStone's house style, and the apps view raises a flag while no app of your fortress reports yet.
+
+✨ **Added**
+- **A flag over the empty apps view.** Until the first app of your fortress reports its status, the apps view in the tile shows a flag over the line that says so. It used to stay blank.
+
+🎨 **Design**
+- **Every empty card shows a picture of what is missing.** The log, the channel list, the tile outside a fortress, a fortress without a second device, the open view, the rules and the suggestions each get a small flat picture above their line, in the stone and accent colours of your theme.
+- **The pictures follow TowerTorch's motion setting.** Their parts come in one after another, and a glint, a key or a bell's clapper keeps moving softly once they have landed. With reduced motion or motion off they stand still.
+- **Outside a fortress, the tile shows its picture and one line,** without the hint text that stood under it.
+- **Built on GlimStone 5.0.6.** Outside a fortress, the fortress card in Settings becomes an empty card like the others, with Enter phrase at its foot.
+
 ### 1.3.0
 You can search the log and give its lines your own levels, and Info shows where TollRoll's updates stand. Each notification channel switches on and off in its row. Between the apps of your fortress, calls travel sealed with age, and on the project relay the apps link up over Yggdrasil. Thanks to @Revan335, who asked for the log search and rules in [#105](https://github.com/junkerderprovinz/tollroll/issues/105).
 
