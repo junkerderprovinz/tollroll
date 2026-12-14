@@ -165,7 +165,7 @@
   "s_vc_unreleased": "{version}，非发布版本",
   "s_cc_title": "组件",
   "s_cc_hint": "{app} 由哪些部分组成或附带了什么，以及它们的版本。",
-  "s_cc_design": "设计系统",
+  "s_cc_design": "设计系统。",
   "s_cc_yggdrasil": "在网络允许时直接连接一个组的设备，项目中继和你自己的中继上都适用。",
   "s_cc_age": "用抗量子密钥为目标设备封装调用。",
   "s_help": "帮助",
