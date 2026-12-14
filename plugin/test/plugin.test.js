@@ -202,7 +202,7 @@ test("a README button's name keeps its descenders inside its clip", () => {
 test('Info names the GlimStone version the plugin is built on, and a version never looks like a button', () => {
   const page = read('tollroll.page');
   const { targets } = JSON.parse(fs.readFileSync(path.join(ROOT, '..', 'glimstone.json'), 'utf8'));
-  assert.ok(targets.every((t) => t.version === '5.0.6'), 'glimstone.json pins every part to 5.0.6');
+  assert.ok(targets.every((t) => t.version === '5.1.2'), 'glimstone.json pins every part to 5.1.2');
   assert.ok(page.includes(`$trs_glimstone = '${targets[0].version}';`), `Info does not name GlimStone ${targets[0].version}`);
   assert.equal((page.match(/<\?=\$trs_num\(/g) || []).length, 3, 'the app, GlimStone and the parts the kit brings show their number through $trs_num');
   assert.doesNotMatch(page, /class="[^"]*(button|trs-btn)[^"]*trs-ver/, 'a version is plain text');
@@ -281,6 +281,25 @@ test('the Components card lists Yggdrasil and age from the service, each with it
   const css = read('styles', 'settings.css');
   assert.match(css, /\.trs-page \.trs-vrow > \.trs-lic \{[^}]*margin-inline-start: auto;/);
   assert.match(css, /\.trs-page \.trs-vrow > \.trs-lic \+ \.trs-ver \{ margin-inline-start: 0; \}/);
+});
+
+test('GlimStone stands at the foot of the Components card with its licence', () => {
+  const page = read('tollroll.page');
+  const card = page.slice(page.indexOf('id="trs-h-components"'), page.indexOf('id="trs-h-help"'));
+  assert.ok(card.indexOf('<?php endforeach; ?>') < card.indexOf('>GlimStone<'), 'the parts the kit brings come first');
+  const row = card.slice(card.indexOf('>GlimStone<'));
+  assert.match(row, /<a class="trs-lic" href="https:\/\/github\.com\/junkerderprovinz\/glimstone\/blob\/main\/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3\.0<\/a>\s*<\?=\$trs_num\(\$trs_glimstone,/);
+});
+
+test("every (i) in the Components card ends as a sentence, with its language's full stop", () => {
+  for (const l of LANGS) {
+    const t = JSON.parse(read('lang', l + '.json'));
+    for (const k of ['s_cc_hint', 's_cc_design', 's_cc_yggdrasil', 's_cc_age']) {
+      if (l === 'th') assert.doesNotMatch(t[k], /[.。]$/, `${l}: ${k} closes with a space, as Thai does`);
+      else assert.match(t[k], /\p{P}$/u, `${l}: ${k}`);
+    }
+  }
+  assert.equal(JSON.parse(read('lang', 'ja.json')).s_cc_design, 'デザインシステム。');
 });
 
 test('the service names the components, and a service that does not answer leaves only GlimStone', async (t) => {
@@ -440,14 +459,21 @@ test('the dot before What\'s new stays grey, since TollRoll marks no changes', (
   assert.doesNotMatch(css, /data-unseen/);
 });
 
+test("an app's row in the picker lights in the accent, and its ticked box turns over", () => {
+  const tile = read('styles', 'tile.css');
+  const lit = '.trl-pick-item:is(:hover,:has(input:focus-visible))';
+  const rule = (sel) => (new RegExp(sel.replace(/[.()[\]:+]/g, '\\$&') + '\\{([^}]*)\\}').exec(tile) || [])[1] || '';
+  assert.match(rule(lit), /background:var\(--tt-accent-raised-dark,var\(--tt-accent,#f4c63d\)\);color:var\(--tt-accent-text,#161616\)/);
+  assert.match(rule(lit + ' input:checked + .trl-check'), /background:currentColor/);
+  assert.match(rule(lit + ' input:checked + .trl-check svg'), /color:var\(--tt-accent-raised-dark,var\(--tt-accent,#f4c63d\)\)/);
+});
+
 test("with TowerTorch every row, view, option and tab lights in its hover", () => {
   const tile = read('styles', 'tile.css');
   assert.match(tile, /html\.tt-popups-on \.trl\{--trl-hover:var\(--tt-hover,/);
   // A control TowerTorch made a badge keeps the badge's own hover.
   assert.match(tile, /html\.tt-popups-on :is\(\.trl-control:not\(\.tt-dash-btn\),\.trl-dlg-btn\):hover\{background:var\(--tt-hover,/);
   assert.match(tile, /html\.tt-popups-on \.trl-hs button:not\(\[aria-checked="true"\]\):hover\{background:var\(--tt-hover,/);
-  // The list of apps is dark on every theme.
-  assert.match(tile, /html\.tt-popups-on \.trl-pick-item:hover\{background:var\(--tt-hover-dark,/);
   const settings = read('styles', 'settings.css');
   assert.match(settings, /html\.tt-popups-on \.trs-page \.trs-tab:not\(\[aria-selected="true"\]\):hover \{ background: var\(--tt-hover, var\(--trs-tile\)\); box-shadow: none; \}/);
   assert.doesNotMatch(settings, /--tt-hover-wash/);

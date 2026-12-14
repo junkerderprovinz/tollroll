@@ -134,14 +134,19 @@
 .trl-pick-top button:hover{background:#3d3d3d !important}
 .trl-pick-top svg{width:13px;height:13px}
 .trl-pick-item{display:flex !important;align-items:center;gap:8px;padding:6px 8px;margin:0 !important;border-radius:5px;cursor:pointer;font-weight:400 !important}
-.trl-pick-item:hover{background:#353535}
 .trl-pick-item input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 .trl-check{width:16px;height:16px;border-radius:4px;box-shadow:inset 0 0 0 1.5px #6f6f6f}
 .trl-check svg{width:11px;height:11px;opacity:0}
 .trl-pick-item input:checked + .trl-check{background:#f4c63d;box-shadow:none;color:#161616}
 .trl-pick-item input:checked + .trl-check svg{opacity:1}
-.trl-pick-item input:focus-visible + .trl-check{outline:2px solid #f4c63d;outline-offset:1px}
 .trl-pick-item .trl-n{margin-left:auto;color:#8d8d8d}
+/* The row under the pointer or the keys lights in the accent, as a GlimStone menu row does, and a
+   ticked box on it turns over so the tick stays visible on the fill. */
+.trl-pick-item:is(:hover,:has(input:focus-visible)){background:var(--tt-accent-raised-dark,var(--tt-accent,#f4c63d));color:var(--tt-accent-text,#161616)}
+.trl-pick-item:is(:hover,:has(input:focus-visible)) .trl-check{box-shadow:inset 0 0 0 1.5px currentColor}
+.trl-pick-item:is(:hover,:has(input:focus-visible)) input:checked + .trl-check{background:currentColor;box-shadow:none}
+.trl-pick-item:is(:hover,:has(input:focus-visible)) input:checked + .trl-check svg{color:var(--tt-accent-raised-dark,var(--tt-accent,#f4c63d))}
+.trl-pick-item:is(:hover,:has(input:focus-visible)) .trl-n{color:inherit}
 
 /* The map of the fortress: this server on the left, every other device on
    the right, a wire between them. */
@@ -225,7 +230,6 @@ html.tt-popups-on .trl-row>.trl-state>.trl-dot{color:var(--trl-tone)}
 html.tt-popups-on :is(.trl-control:not(.tt-dash-btn),.trl-dlg-btn):hover{background:var(--tt-hover,color-mix(in srgb,currentColor 9%,transparent))}
 html.tt-popups-on .trl-hs button:not([aria-checked="true"]):hover{background:var(--tt-hover,color-mix(in srgb,currentColor 9%,transparent)) !important}
 html.tt-popups-on :is(.trl-pick,.trl-pick-top button):hover{background:var(--tt-hover-dark,#333) !important}
-html.tt-popups-on .trl-pick-item:hover{background:var(--tt-hover-dark,#353535)}
 .trl-dlg-btn .trl-gl svg{width:13px;height:13px}
 
 /* The view of everything open across the apps. */
