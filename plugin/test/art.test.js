@@ -11,12 +11,11 @@ const PLUGIN = path.join(__dirname, '..', 'src', 'tollroll', 'usr', 'local', 'em
 const read = (...p) => fs.readFileSync(path.join(PLUGIN, ...p), 'utf8');
 const art = require(path.join(PLUGIN, 'scripts', 'art.js'));
 
-test('every picture is a house picture whose parts come in by layer, the ground first', () => {
-  assert.deepEqual(Object.keys(art.pictures).sort(), ['advice', 'alone', 'fortress', 'log', 'open', 'rules']);
+test('every picture is a house picture whose parts come in by layer', () => {
+  assert.deepEqual(Object.keys(art.pictures).sort(), ['advice', 'alone', 'apps', 'fortress', 'log', 'open', 'rules']);
   for (const [kind, svg] of Object.entries(art.pictures)) {
     assert.match(svg, /^<svg viewBox="[\d. ]+" class="glim-art glim-art-scene" focusable="false">/, kind);
     const parts = [...svg.matchAll(/<g data-part="([\w-]+)"( class="([^"]*)")?>/g)];
-    assert.equal(parts[0][1], 'plinth', kind + ' stands on its plinth');
     assert.ok(parts.every((m) => !m[3] || /^glim-art-l[1-7]$/.test(m[3])), kind + ': a part carries only its layer');
     const layers = parts.map((m) => (m[3] ? +m[3].slice(-1) : 0));
     assert.deepEqual(layers, [...layers].sort((a, b) => a - b), kind + ': the layers rise');
@@ -25,6 +24,17 @@ test('every picture is a house picture whose parts come in by layer, the ground 
     if (/data-part="seal"/.test(svg)) assert.match(svg, /data-part="glint-1"[^>]*><g class="glim-art-pop glim-art-twinkle">/, kind + ': glints twinkle beside its seal');
     assert.doesNotMatch(svg, /<svg[^>]*>[\s\S]*<svg/, kind + ' nests no svg');
   }
+});
+
+test('no picture stands on a plinth, a shadow band or a ground line', () => {
+  for (const [kind, svg] of Object.entries(art.pictures)) {
+    assert.doesNotMatch(svg, /data-part="(plinth|shadow|ground)"/, kind);
+    assert.ok([...svg.matchAll(/<g data-part="[\w-]+"( class="[^"]*")?>/g)].every((m) => m[1]), kind + ': every part comes in on a layer');
+  }
+});
+
+test('the apps picture is drawn in flat fills, without a stroke', () => {
+  assert.doesNotMatch(art.pictures.apps, /stroke/);
 });
 
 test('no two pictures share a clip id', () => {
@@ -62,6 +72,7 @@ test("the tile's empty views and the settings' empty lists draw their pictures",
   assert.match(tile, /note\(L\.t_nofind\)/, 'a search that finds nothing keeps its line');
   assert.match(tile, /Art\.empty\('open', L\.t_open_none\)/);
   assert.match(tile, /Art\.empty\('alone', L\.t_alone\)/);
+  assert.match(tile, /Art\.empty\('apps', L\.t_empty\)/, 'an apps view with no app');
   const settings = read('scripts', 'settings.js');
   assert.match(settings, /Art\.empty\('rules', L\.s_rules_none\)/);
   assert.match(settings, /Art\.empty\('advice', L\.a_none\)/);

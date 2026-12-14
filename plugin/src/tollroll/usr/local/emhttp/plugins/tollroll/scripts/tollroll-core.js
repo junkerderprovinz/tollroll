@@ -151,6 +151,7 @@
     return {
       view: v, views: views, selector: views.length > 1, apps: apps, join: !joined,
       rows: v === 'apps' && apps.length > 0,
+      noApps: v === 'apps' && joined && apps.length === 0,
       log: v === 'log',
       map: v === 'map',
       open: v === 'open'
