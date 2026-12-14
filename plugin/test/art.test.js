@@ -33,7 +33,9 @@ test('no picture stands on a plinth, a shadow band or a ground line', () => {
   }
 });
 
-test('the apps picture is drawn in flat fills, without a stroke', () => {
+test('the apps picture is a flag on its pole, drawn in flat fills without a stroke', () => {
+  const parts = [...art.pictures.apps.matchAll(/data-part="([\w-]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(parts.slice(0, 2), ['pole', 'flag']);
   assert.doesNotMatch(art.pictures.apps, /stroke/);
 });
 
