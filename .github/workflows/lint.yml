@@ -59,8 +59,10 @@ jobs:
       - name: Tile, settings and language files
         run: node --test plugin/test/*.test.js
       - name: PHP lint
+        # PHP, shellcheck and Python ship with the runner image, so no step
+        # here depends on an apt mirror.
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y php-cli shellcheck libxml2-utils
+          php --version | head -n 1
           find plugin/src -name '*.php' -print0 | xargs -0 -n1 php -l
           # A .page is PHP after its header.
           for p in plugin/src/tollroll/usr/local/emhttp/plugins/tollroll/*.page; do
@@ -69,4 +71,4 @@ jobs:
       - name: ShellCheck
         run: shellcheck -S warning plugin/pkg_build.sh plugin/src/tollroll/usr/local/emhttp/plugins/tollroll/scripts/rc.tollroll
       - name: The plg is valid XML
-        run: xmllint --noout plugin/tollroll.plg
+        run: python3 -c 'import xml.dom.minidom; xml.dom.minidom.parse("plugin/tollroll.plg")'
