@@ -141,8 +141,8 @@ jobs:
             || { echo "::error::SHA256 not written into tollroll.plg"; exit 1; }
           grep -qE "<!ENTITY version[[:space:]]+\"${ver}\">" plugin/tollroll.plg \
             || { echo "::error::version not written into tollroll.plg"; exit 1; }
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "junkerderprovinz"
+          git config user.email "jdp@braethoria.com"
           if git diff --quiet -- plugin/tollroll.plg; then
             echo "tollroll.plg already current, nothing to commit"
           else
