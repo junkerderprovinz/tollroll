@@ -15,6 +15,7 @@ import (
 type fakeFortress struct {
 	mu      sync.Mutex
 	joined  string
+	out     bool
 	fail    error
 	removed []fortress.Removed
 }
@@ -23,6 +24,10 @@ func (f *fakeFortress) Map() fortress.Map {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	m := fortress.Map{Members: []fortress.Member{}}
+	if f.out {
+		m.Joined, m.SteppedOut, m.Device = true, true, "tower"
+		return m
+	}
 	if f.joined != "" {
 		m.Joined, m.Device = true, "tower"
 		m.Removed = f.removed
@@ -77,6 +82,32 @@ func (f *fakeFortress) Leave() error {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	f.joined = ""
+	return nil
+}
+
+func (f *fakeFortress) StepOut() error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	switch {
+	case f.fail != nil:
+		return f.fail
+	case f.joined == "":
+		return fortress.ErrNotJoined
+	}
+	f.out = true
+	return nil
+}
+
+func (f *fakeFortress) Rejoin() error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	switch {
+	case f.fail != nil:
+		return f.fail
+	case f.joined == "":
+		return fortress.ErrNotJoined
+	}
+	f.out = false
 	return nil
 }
 
@@ -150,6 +181,35 @@ func TestLeavingIsServed(t *testing.T) {
 	code, out := e.do("POST", "/api/fortress/leave", "")
 	if code != 200 || out["joined"] != false || e.fort.joined != "" {
 		t.Fatalf("%d %v", code, out)
+	}
+}
+
+func TestSteppingOutAndBackInAnswersWithTheMap(t *testing.T) {
+	e := newEnv(t)
+	e.fort.joined = twelve
+	code, out := e.do("POST", "/api/fortress/out", "")
+	if code != 200 || out["joined"] != true || out["steppedOut"] != true {
+		t.Fatalf("stepping out: %d %v", code, out)
+	}
+	code, out = e.do("POST", "/api/fortress/rejoin", "")
+	if code != 200 || out["joined"] != true || out["steppedOut"] != nil {
+		t.Fatalf("rejoining: %d %v", code, out)
+	}
+}
+
+func TestSteppingOutOfNoFortressIsRefused(t *testing.T) {
+	e := newEnv(t)
+	for _, path := range []string{"/api/fortress/out", "/api/fortress/rejoin"} {
+		if code, out := e.do("POST", path, ""); code != 409 || out["error"] != "not_joined" {
+			t.Errorf("%s outside a fortress: %d %v", path, code, out)
+		}
+	}
+	e.fort.joined = twelve
+	e.fort.fail = errors.New("disk full")
+	for _, path := range []string{"/api/fortress/out", "/api/fortress/rejoin"} {
+		if code, out := e.do("POST", path, ""); code != 500 || out["error"] != "step_failed" {
+			t.Errorf("%s failing: %d %v", path, code, out)
+		}
 	}
 }
 

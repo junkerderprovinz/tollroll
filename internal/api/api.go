@@ -65,6 +65,8 @@ type Fortress interface {
 	Map() fortress.Map
 	Join(words string) error
 	Leave() error
+	StepOut() error
+	Rejoin() error
 	Remove(id string) error
 	Source(id string) (board.Source, error)
 }
@@ -81,6 +83,8 @@ func New(d Deps) http.Handler {
 	mux.HandleFunc("GET /api/fortress", h.fortressMap)
 	mux.HandleFunc("POST /api/fortress/join", h.join)
 	mux.HandleFunc("POST /api/fortress/leave", h.leave)
+	mux.HandleFunc("POST /api/fortress/out", h.step(h.fortress.StepOut))
+	mux.HandleFunc("POST /api/fortress/rejoin", h.step(h.fortress.Rejoin))
 	mux.HandleFunc("POST /api/fortress/remove", h.remove)
 	mux.HandleFunc("GET /api/fortress/status", h.memberStatus)
 	mux.HandleFunc("GET /api/tile", h.tile)
@@ -254,6 +258,21 @@ func (h *handler) leave(w http.ResponseWriter, _ *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, h.fortress.Map())
+}
+
+// step answers a step out of the fortress or back in with the new map.
+func (h *handler) step(step func() error) http.HandlerFunc {
+	return func(w http.ResponseWriter, _ *http.Request) {
+		err := step()
+		switch {
+		case errors.Is(err, fortress.ErrNotJoined):
+			writeJSON(w, http.StatusConflict, map[string]string{"error": "not_joined"})
+		case err != nil:
+			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "step_failed"})
+		default:
+			writeJSON(w, http.StatusOK, h.fortress.Map())
+		}
+	}
 }
 
 // remove takes another member out of the fortress. The answer is the map,

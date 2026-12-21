@@ -108,6 +108,9 @@ type Options struct {
 // business and stays off the map.
 type Map struct {
 	Joined bool `json:"joined"`
+	// SteppedOut says the tile keeps its membership but takes no part until
+	// it rejoins.
+	SteppedOut bool `json:"steppedOut,omitempty"`
 	// RemovedHere says another member took the tile out, until it joins
 	// again.
 	RemovedHere bool `json:"removedHere,omitempty"`
@@ -208,6 +211,7 @@ type Service struct {
 	lan           *lan.Service
 	direct        *http.Server
 	device        string
+	steppedOut    bool
 	removedHere   bool
 	phraseChanged bool
 	// group names the keys the fortress runs on and out the members taken out
@@ -237,6 +241,14 @@ func Open(o Options) (*Service, error) {
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	out, err := kit.SteppedOut(cfg.Store)
+	if err != nil {
+		return nil, err
+	}
+	if out {
+		s.keepOut(cfg)
+		return s, nil
+	}
 	if err := s.start(cfg); err != nil {
 		return nil, err
 	}
@@ -345,7 +357,7 @@ func (s *Service) join(words string) error {
 	if err != nil {
 		return err
 	}
-	s.removedHere, s.phraseChanged = false, false
+	s.removedHere, s.phraseChanged, s.steppedOut = false, false, false
 	return s.start(cfg)
 }
 
@@ -378,6 +390,12 @@ func keepKey(dir, next string) error {
 func (s *Service) Leave() error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	// The members in reach hear the tile leave only while it takes part.
+	if s.steppedOut {
+		if err := s.rejoin(); err != nil {
+			return err
+		}
+	}
 	s.removedHere, s.phraseChanged = false, false
 	if s.f != nil {
 		s.f.Leave()
@@ -386,6 +404,65 @@ func (s *Service) Leave() error {
 		return err
 	}
 	return os.RemoveAll(s.opt.Dir)
+}
+
+// StepOut takes the tile out of its fortress until it rejoins. The others
+// stop listing it but keep its place, and the membership stays in the
+// directory, so Rejoin brings it back without the phrase.
+func (s *Service) StepOut() error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.steppedOut {
+		return nil
+	}
+	if s.f == nil {
+		return ErrNotJoined
+	}
+	device := s.device
+	err := s.f.StepOut()
+	s.f = nil
+	err = errors.Join(err, s.stop())
+	s.steppedOut, s.device = true, device
+	return err
+}
+
+// Rejoin takes the tile back into the fortress it stepped out of.
+func (s *Service) Rejoin() error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.f != nil {
+		return nil
+	}
+	if !s.steppedOut {
+		return ErrNotJoined
+	}
+	return s.rejoin()
+}
+
+func (s *Service) rejoin() error {
+	cfg, err := kit.Load(s.opt.Dir)
+	if err != nil {
+		return err
+	}
+	if err := kit.Rejoin(cfg.Store); err != nil {
+		if cfg.LAN != nil {
+			_ = cfg.LAN.Close()
+		}
+		return err
+	}
+	if err := s.start(cfg); err != nil {
+		return err
+	}
+	s.steppedOut = false
+	return nil
+}
+
+// keepOut notes a membership that stepped out and the name it joined with.
+func (s *Service) keepOut(cfg kit.Config) {
+	if cfg.LAN != nil {
+		_ = cfg.LAN.Close()
+	}
+	s.steppedOut, s.device = true, cfg.Self.Name
 }
 
 // Close stops taking part and keeps the membership for the next start.
@@ -558,6 +635,10 @@ func (s *Service) Map() Map {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	m := Map{RemovedHere: s.removedHere, PhraseChanged: s.phraseChanged, Members: []Member{}}
+	if s.steppedOut {
+		m.Joined, m.SteppedOut, m.Device = true, true, s.device
+		return m
+	}
 	if s.f == nil {
 		return m
 	}
