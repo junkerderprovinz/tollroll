@@ -21,7 +21,7 @@ $h = function ($k) use ($L) { return htmlspecialchars(isset($L[$k]) ? $L[$k] : $
 $trs_e = function ($s) { return htmlspecialchars((string)$s, ENT_QUOTES); };
 $trs_ver = '';
 if (preg_match('/<!ENTITY\s+version\s+"([^"]+)"/', (string)@file_get_contents('/var/log/plugins/tollroll.plg'), $trs_m)) $trs_ver = $trs_m[1];
-$trs_glimstone = '5.1.2';
+$trs_glimstone = '5.3.0';
 $trs_u = include '/usr/local/emhttp/plugins/tollroll/include/update.php';
 $trs_update = $trs_u();
 $trs_p = include '/usr/local/emhttp/plugins/tollroll/include/components.php';
@@ -175,13 +175,11 @@ $trs_rbtn = function ($brand, $name, $href) use ($trs_marks, $trs_e) {
             <?php foreach ($trs_parts as $trs_c): ?>
             <li class="trs-vrow">
               <span class="trs-name-i"><span class="trs-name"><?=$trs_e($trs_c['name'])?></span><?=$trs_info('s_cc_'.strtolower($trs_c['name']))?></span>
-              <a class="trs-lic" href="<?=$trs_e($trs_c['licenseUrl'])?>" target="_blank" rel="noopener noreferrer"><?=$trs_e($trs_c['license'])?></a>
               <?=$trs_num($trs_c['version'], $trs_c['repoUrl'])?>
             </li>
             <?php endforeach; ?>
             <li class="trs-vrow">
               <span class="trs-name-i"><span class="trs-name">GlimStone</span><?=$trs_info('s_cc_design')?></span>
-              <a class="trs-lic" href="https://github.com/junkerderprovinz/glimstone/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>
               <?=$trs_num($trs_glimstone, 'https://github.com/junkerderprovinz/glimstone')?>
             </li>
           </ul>

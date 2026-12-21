@@ -211,7 +211,7 @@ test("a README button's name keeps its descenders inside its clip", () => {
 test('Info names the GlimStone version the plugin is built on, and a version never looks like a button', () => {
   const page = read('tollroll.page');
   const { targets } = JSON.parse(fs.readFileSync(path.join(ROOT, '..', 'glimstone.json'), 'utf8'));
-  assert.ok(targets.every((t) => t.version === '5.1.2'), 'glimstone.json pins every part to 5.1.2');
+  assert.ok(targets.every((t) => t.version === '5.3.0'), 'glimstone.json pins every part to 5.3.0');
   assert.ok(page.includes(`$trs_glimstone = '${targets[0].version}';`), `Info does not name GlimStone ${targets[0].version}`);
   assert.equal((page.match(/<\?=\$trs_num\(/g) || []).length, 3, 'the app, GlimStone and the parts the kit brings show their number through $trs_num');
   assert.doesNotMatch(page, /class="[^"]*(button|trs-btn)[^"]*trs-ver/, 'a version is plain text');
@@ -266,13 +266,12 @@ test("the Version and Components cards speak every language with GlimStone's wor
   }
 });
 
-test('the Components card lists Yggdrasil and age from the service, each with its licence and an (i) in every language', () => {
+test('the Components card lists Yggdrasil and age from the service, each with an (i) in every language', () => {
   const page = read('tollroll.page');
   assert.match(page, /\$trs_p = include '\/usr\/local\/emhttp\/plugins\/tollroll\/include\/components\.php';\n\$trs_parts = \$trs_p\(\);/);
   const card = page.slice(page.indexOf('id="trs-h-components"'), page.indexOf('id="trs-h-help"'));
   assert.match(card, /foreach \(\$trs_parts as \$trs_c\)/);
   assert.match(card, /\$trs_num\(\$trs_c\['version'\], \$trs_c\['repoUrl'\]\)/);
-  assert.match(card, /<a class="trs-lic" href="<\?=\$trs_e\(\$trs_c\['licenseUrl'\]\)\?>" target="_blank" rel="noopener noreferrer"><\?=\$trs_e\(\$trs_c\['license'\]\)\?><\/a>/);
   assert.match(card, /'s_cc_'\.strtolower\(\$trs_c\['name'\]\)/);
   const en = JSON.parse(read('lang', 'en.json'));
   const de = JSON.parse(read('lang', 'de.json'));
@@ -287,17 +286,20 @@ test('the Components card lists Yggdrasil and age from the service, each with it
       if (l !== 'en') assert.notEqual(tr[k], en[k], `${l}: ${k} is translated`);
     }
   }
-  const css = read('styles', 'settings.css');
-  assert.match(css, /\.trs-page \.trs-vrow > \.trs-lic \{[^}]*margin-inline-start: auto;/);
-  assert.match(css, /\.trs-page \.trs-vrow > \.trs-lic \+ \.trs-ver \{ margin-inline-start: 0; \}/);
 });
 
-test('GlimStone stands at the foot of the Components card with its licence', () => {
+test('GlimStone stands at the foot of the Components card', () => {
   const page = read('tollroll.page');
   const card = page.slice(page.indexOf('id="trs-h-components"'), page.indexOf('id="trs-h-help"'));
   assert.ok(card.indexOf('<?php endforeach; ?>') < card.indexOf('>GlimStone<'), 'the parts the kit brings come first');
-  const row = card.slice(card.indexOf('>GlimStone<'));
-  assert.match(row, /<a class="trs-lic" href="https:\/\/github\.com\/junkerderprovinz\/glimstone\/blob\/main\/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3\.0<\/a>\s*<\?=\$trs_num\(\$trs_glimstone,/);
+  assert.match(card.slice(card.indexOf('>GlimStone<')), /<\/span>\s*<\?=\$trs_num\(\$trs_glimstone,/);
+});
+
+test('the Components card names no licence', () => {
+  const page = read('tollroll.page');
+  const card = page.slice(page.indexOf('id="trs-h-components"'), page.indexOf('id="trs-h-help"'));
+  assert.doesNotMatch(card, /trs-lic|licen/i);
+  assert.doesNotMatch(read('styles', 'settings.css'), /trs-lic/);
 });
 
 test("every (i) in the Components card ends as a sentence, with its language's full stop", () => {
@@ -338,7 +340,7 @@ test('the service names the components, and a service that does not answer leave
   });
   await new Promise((resolve) => srv.listen(sock, resolve));
   try {
-    assert.deepEqual(await parts(sock), [{ name: 'age', version: 'v1.4.0', repoUrl: age.repoUrl, license: age.license, licenseUrl: age.licenseUrl }]);
+    assert.deepEqual(await parts(sock), [{ name: 'age', version: 'v1.4.0', repoUrl: age.repoUrl }]);
   } finally {
     srv.close();
     fs.rmSync(dir, { recursive: true, force: true });
