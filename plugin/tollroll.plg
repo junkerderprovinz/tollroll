@@ -33,6 +33,21 @@ One dashboard tile for the apps of your fortress: a row per app with how it is
 doing, and one log with the lines of all of them, filtered by a click. It joins
 the fortress with its phrase and reads the status report every member serves.
 
+### 1.3.3
+TollRoll can step out of its fortress and come back in without the phrase. It is built on GlimStone 5.3.0 and ParleyPort 1.5.7.
+
+✨ **Added**
+- **Step out of the fortress and back in.** On the Fortress tab in Settings, the row Your fortress shows whether TollRoll is in or has stepped out. Leave fortress asks "Really leave?" on the first press and steps out on the second. Rejoin brings TollRoll back in without the phrase.
+- **The tile shows when TollRoll has stepped out,** with its picture, a line that says so and the way back in Settings. TollRoll stays out after a restart until you rejoin.
+
+🎨 **Design**
+- **The About card tells how I forge TollRoll in my spare time** and asks for a coin if it serves you well.
+- **The Components card names no licences.**
+- **The (i) next to Your fortress says that TollRoll joined with the phrase.**
+
+⚡ **Improved**
+- **Built on GlimStone 5.3.0 and ParleyPort 1.5.7.** A call to another app that breaks late gets through again once the connection is back.
+
 ### 1.3.2
 A fix in the test suite. TollRoll itself works as in 1.3.1.
 
