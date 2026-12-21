@@ -252,6 +252,21 @@ test('the Info tab holds Version, Components, Help and About, in that order', ()
   assert.equal(JSON.parse(read('lang', 'en.json')).s_about, 'About');
 });
 
+test('the About card tells how TollRoll is made and asks for a coin, naming TollRoll in every language', () => {
+  const en = JSON.parse(read('lang', 'en.json'));
+  const de = JSON.parse(read('lang', 'de.json'));
+  assert.equal(en.s_about_body, "I forge TollRoll all on my own, in my spare time, at a desk that has seen better castles. I'm a simple knight without a full treasury, and my apps don't earn me a single coin. Every line of code, every translation and every bug I fix comes out of my free hours.");
+  assert.equal(en.s_about_coin, 'If TollRoll serves you well, toss a coin to your knight. It really helps, keeps the fire in the forge burning and pays for the coffee or the cola. Depends on my mood.');
+  assert.equal(de.s_about_coin, 'Leistet dir TollRoll treue Dienste, dann wirf deinem Ritter eine Münze zu. Das hilft mir wirklich, hält das Feuer in der Schmiede am Brennen und zahlt den Kaffee oder die Spezi. Je nach Laune.');
+  for (const l of LANGS) {
+    const t = JSON.parse(read('lang', l + '.json'));
+    for (const k of ['s_about_body', 's_about_coin']) {
+      assert.ok(t[k].includes('TollRoll'), `${l}: ${k}`);
+      if (l !== 'en') assert.notEqual(t[k], en[k], `${l}: ${k} is translated`);
+    }
+  }
+});
+
 test("the Version and Components cards speak every language with GlimStone's words", () => {
   const blanks = { s_vc_hint: '{app}', s_vc_checked: '{when}', s_vc_available: '{version}', s_vc_unreleased: '{version}', s_cc_hint: '{app}', s_notes_title: '{version}' };
   const keys = ['s_vc_title', 's_vc_hint', 's_vc_whats_new', 's_vc_check', 's_vc_checking', 's_vc_unchecked', 's_vc_current', 's_vc_checked',
