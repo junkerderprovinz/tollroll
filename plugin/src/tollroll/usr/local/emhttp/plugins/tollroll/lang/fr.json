@@ -146,6 +146,8 @@
   "t_join_title": "Rejoins ta forteresse avec sa phrase",
   "t_removed_title": "TollRoll a été retiré de la forteresse",
   "t_removed_text": "Un autre membre a retiré TollRoll. La phrase actuelle te permet de revenir.",
+  "t_out_title": "TollRoll a quitté la forteresse",
+  "t_out_text": "Dans les réglages, tu reviens sans la phrase.",
   "s_not_saved": "non enregistré",
   "s_live": "Chaque modification est enregistrée aussitôt.",
   "s_in_tile": "Dans la tuile",

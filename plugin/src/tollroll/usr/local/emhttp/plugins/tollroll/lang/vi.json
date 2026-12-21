@@ -136,6 +136,8 @@
   "t_join_title": "Tham gia bằng cụm từ của pháo đài bạn",
   "t_removed_title": "TollRoll đã bị gỡ khỏi pháo đài",
   "t_removed_text": "Một thành viên khác đã đưa TollRoll ra. Bạn có thể quay lại bằng cụm từ hiện tại.",
+  "t_out_title": "TollRoll đã rời khỏi pháo đài",
+  "t_out_text": "Bạn có thể quay lại trong phần cài đặt mà không cần cụm từ.",
   "s_not_saved": "chưa lưu",
   "s_live": "Mọi thay đổi được lưu ngay.",
   "s_in_tile": "Trong ô",

@@ -141,6 +141,8 @@
   "t_join_title": "Bliv en del af din fæstning med dens sætning",
   "t_removed_title": "TollRoll blev fjernet fra fæstningen",
   "t_removed_text": "Et andet medlem tog TollRoll ud. Med den aktuelle sætning kommer du ind igen.",
+  "t_out_title": "TollRoll er trådt ud af fæstningen",
+  "t_out_text": "I indstillingerne kommer du ind igen uden sætningen.",
   "s_not_saved": "ikke gemt",
   "s_live": "Hver ændring gemmes med det samme.",
   "s_in_tile": "I flisen",

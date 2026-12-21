@@ -136,6 +136,8 @@
   "t_join_title": "요새의 문구로 참여하기",
   "t_removed_title": "TollRoll이 요새에서 제거되었습니다",
   "t_removed_text": "다른 구성원이 TollRoll을 내보냈습니다. 현재 문구가 있으면 다시 들어올 수 있습니다.",
+  "t_out_title": "TollRoll이 요새에서 나왔습니다",
+  "t_out_text": "설정에서 문구 없이 다시 들어올 수 있습니다.",
   "s_not_saved": "저장 안 됨",
   "s_live": "모든 변경 사항은 바로 저장됩니다.",
   "s_in_tile": "타일 안",

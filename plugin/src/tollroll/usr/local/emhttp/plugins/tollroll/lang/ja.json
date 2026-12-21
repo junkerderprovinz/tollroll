@@ -136,6 +136,8 @@
   "t_join_title": "要塞のフレーズで参加",
   "t_removed_title": "TollRoll は要塞から外されました",
   "t_removed_text": "別のメンバーが TollRoll を外しました。現在のフレーズがあれば戻れます。",
+  "t_out_title": "TollRoll は要塞から抜けました",
+  "t_out_text": "設定からフレーズなしで戻れます。",
   "s_not_saved": "未保存",
   "s_live": "変更はすぐに保存されます。",
   "s_in_tile": "タイル内",

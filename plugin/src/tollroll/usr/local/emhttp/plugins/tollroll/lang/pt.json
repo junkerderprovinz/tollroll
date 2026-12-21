@@ -146,6 +146,8 @@
   "t_join_title": "Junte-se com a frase da sua fortaleza",
   "t_removed_title": "O TollRoll foi retirado da fortaleza",
   "t_removed_text": "Outro membro retirou o TollRoll. Com a frase atual volta a entrar.",
+  "t_out_title": "O TollRoll saiu da fortaleza",
+  "t_out_text": "Nas definições volta a entrar sem a frase.",
   "s_not_saved": "não guardado",
   "s_live": "Cada alteração é guardada de imediato.",
   "s_in_tile": "No mosaico",

@@ -151,6 +151,8 @@
   "t_join_title": "Dołącz frazą swojej twierdzy",
   "t_removed_title": "TollRoll został usunięty z twierdzy",
   "t_removed_text": "Inny członek usunął TollRoll. Dzięki aktualnej frazie możesz wrócić.",
+  "t_out_title": "TollRoll wystąpił z twierdzy",
+  "t_out_text": "W ustawieniach możesz wrócić bez frazy.",
   "s_not_saved": "nie zapisano",
   "s_live": "Każda zmiana zapisuje się od razu.",
   "s_in_tile": "W kafelku",

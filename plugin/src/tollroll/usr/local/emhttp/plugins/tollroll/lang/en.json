@@ -141,6 +141,8 @@
   "t_join_title": "Join with the phrase of your fortress",
   "t_removed_title": "TollRoll was removed from the fortress",
   "t_removed_text": "Another member took TollRoll out. Enter the current phrase to come back in.",
+  "t_out_title": "TollRoll stepped out of the fortress",
+  "t_out_text": "You can rejoin in the settings without the phrase.",
   "s_not_saved": "not saved",
   "s_live": "Every change is saved right away.",
   "s_in_tile": "In the tile",

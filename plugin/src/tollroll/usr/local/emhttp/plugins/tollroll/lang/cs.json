@@ -151,6 +151,8 @@
   "t_join_title": "Připojte se frází své pevnosti",
   "t_removed_title": "TollRoll byl odebrán z pevnosti",
   "t_removed_text": "Jiný člen TollRoll vyřadil. S aktuální frází se můžete vrátit.",
+  "t_out_title": "TollRoll vystoupil z pevnosti",
+  "t_out_text": "V nastavení se můžete vrátit bez fráze.",
   "s_not_saved": "neuloženo",
   "s_live": "Každá změna se hned uloží.",
   "s_in_tile": "V dlaždici",

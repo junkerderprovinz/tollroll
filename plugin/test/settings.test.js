@@ -183,6 +183,26 @@ test('leaving and removing answer with the new state, a member already gone clos
   await assert.rejects(p.card.adapter.remove('k1'), (e) => e.code === 'noMember');
 });
 
+test('stepping out and back in answer with the new state, outside a fortress the card loads again', async () => {
+  let p = page({ out: joined({ steppedOut: true, members: [] }) });
+  const s = await p.card.adapter.stepOut();
+  assert.deepEqual([s.joined, s.steppedOut, s.members.length], [true, true, 0]);
+  assert.equal(p.posts[0].path, 'out');
+  p = page({ rejoin: joined() });
+  assert.equal((await p.card.adapter.rejoin()).steppedOut, false);
+  assert.equal(p.posts[0].path, 'rejoin');
+  for (const step of ['stepOut', 'rejoin']) {
+    p = page({ out: { error: 'not_joined' }, rejoin: { error: 'not_joined' } });
+    await assert.rejects(p.card.adapter[step](), (e) => e.code === 'notMember');
+  }
+});
+
+test('a tile that stepped out is offered no new phrase', async () => {
+  const s = await page({ fortress: joined({ steppedOut: true, members: [] }) }).card.adapter.load();
+  assert.deepEqual([s.joined, s.steppedOut], [true, true]);
+  assert.deepEqual(plain(s.hints), []);
+});
+
 test("a member's status comes with its times written for the reader", async () => {
   const p = page({ status: {
     report: { state: 'warning', needsYou: [{ severity: 'warn', text: 'Low on space' }], work: [{ title: 'Copying', progress: 0.5 }], next: [{ title: 'Check', at: '2026-11-12T22:00:00Z' }] },
@@ -214,6 +234,13 @@ test('outside a fortress General says the tile asks for the phrase, and the card
   await settle();
   assert.equal(p.byId['trs-tile-line'].textContent, en.t_join_title);
   assert.ok(!(p.card.opts.rows || []).length);
+});
+
+test('General says when TollRoll stepped out of its fortress', async () => {
+  const p = page({ fortress: joined({ steppedOut: true, members: [] }), board: { apps: [] } });
+  await p.card.adapter.load();
+  await settle();
+  assert.equal(p.byId['trs-tile-line'].textContent, en.t_out_title);
 });
 
 const shown = (p) => TABS.filter((t) => !p.byId['trs-pane-' + t].hidden);

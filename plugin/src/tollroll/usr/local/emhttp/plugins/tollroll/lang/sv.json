@@ -141,6 +141,8 @@
   "t_join_title": "Gå med med din fästnings fras",
   "t_removed_title": "TollRoll togs bort från fästningen",
   "t_removed_text": "En annan medlem tog bort TollRoll. Med den aktuella frasen kommer du tillbaka.",
+  "t_out_title": "TollRoll har gått ur fästningen",
+  "t_out_text": "I inställningarna kommer du tillbaka utan frasen.",
   "s_not_saved": "inte sparad",
   "s_live": "Varje ändring sparas direkt.",
   "s_in_tile": "I rutan",

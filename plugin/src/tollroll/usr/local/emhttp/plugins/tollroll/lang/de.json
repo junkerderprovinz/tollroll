@@ -141,6 +141,8 @@
   "t_join_title": "Mit der Phrase deiner Festung beitreten",
   "t_removed_title": "TollRoll wurde aus der Festung herausgenommen",
   "t_removed_text": "Ein anderes Mitglied hat TollRoll herausgenommen. Mit der aktuellen Phrase kommst du wieder hinein.",
+  "t_out_title": "TollRoll ist aus der Festung ausgetreten",
+  "t_out_text": "In den Einstellungen trittst du ohne die Phrase wieder bei.",
   "s_not_saved": "nicht gespeichert",
   "s_live": "Jede Änderung ist sofort gespeichert.",
   "s_in_tile": "In der Kachel",

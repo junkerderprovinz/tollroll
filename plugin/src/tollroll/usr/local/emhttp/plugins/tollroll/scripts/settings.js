@@ -154,15 +154,16 @@
   /* The card gets the fortress from the service and the steps go back to it. */
   var JOIN = { phrase_invalid: 'phrase', bad_request: 'phrase' };
   var REMOVE = { no_member: 'noMember', not_joined: 'noMember' };
+  var STEP = { not_joined: 'notMember' };
 
   // cardState keeps the map for General's line and gives the card the
   // instances of other apps, as it draws them.
   function cardState(f) {
     fort = f;
-    if (f.joined) readBoard();
-    else tileLine.textContent = L.t_join_title;
+    if (f.joined && !f.steppedOut) readBoard();
+    else tileLine.textContent = f.steppedOut ? L.t_out_title : L.t_join_title;
     return {
-      joined: !!f.joined, device: f.device || '', removedHere: !!f.removedHere, phraseChanged: !!f.phraseChanged,
+      joined: !!f.joined, steppedOut: !!f.steppedOut, device: f.device || '', removedHere: !!f.removedHere, phraseChanged: !!f.phraseChanged,
       removed: f.removed || [], hints: rejoin(f),
       members: (f.members || []).filter(function (m) { return m.kind === 'instance'; }).map(function (m) {
         return { id: m.id, app: m.app, name: m.name, device: m.device, form: m.deployment, version: m.version,
@@ -175,7 +176,7 @@
   // so the new words can be entered before that. Once it has noticed, the
   // card asks for them itself.
   function rejoin(f) {
-    if (!f.joined || f.phraseChanged) return [];
+    if (!f.joined || f.steppedOut || f.phraseChanged) return [];
     return [{ text: L.s_rejoin_hint, tone: 'quiet', action: { label: L.s_rejoin, join: true } }];
   }
 
@@ -203,6 +204,8 @@
     },
     join: function (words) { return post('join', { phrase: words.join(' ') }).then(answer(JOIN)); },
     leave: function () { return post('leave').then(answer({})); },
+    stepOut: function () { return post('out').then(answer(STEP)); },
+    rejoin: function () { return post('rejoin').then(answer(STEP)); },
     remove: function (id) { return post('remove', { id: id }).then(answer(REMOVE)); },
     status: function (id) {
       return get('status&id=' + encodeURIComponent(id) + '&lang=' + encodeURIComponent(lang)).then(function (r) {

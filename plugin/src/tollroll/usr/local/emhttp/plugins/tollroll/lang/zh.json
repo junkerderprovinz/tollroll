@@ -136,6 +136,8 @@
   "t_join_title": "用口令加入你的堡垒",
   "t_removed_title": "TollRoll 已被移出堡垒",
   "t_removed_text": "另一位成员将 TollRoll 移出了。用当前口令可以重新加入。",
+  "t_out_title": "TollRoll 已退出堡垒",
+  "t_out_text": "在设置中无需口令即可重新加入。",
   "s_not_saved": "未保存",
   "s_live": "每项更改都会立即保存。",
   "s_in_tile": "在磁贴中",

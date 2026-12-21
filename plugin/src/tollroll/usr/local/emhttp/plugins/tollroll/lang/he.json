@@ -146,6 +146,8 @@
   "t_join_title": "הצטרפות עם הביטוי של המבצר שלך",
   "t_removed_title": "TollRoll הוסר מהמבצר",
   "t_removed_text": "חבר אחר הוציא את TollRoll. עם הביטוי הנוכחי אפשר לחזור.",
+  "t_out_title": "TollRoll יצא מהמבצר",
+  "t_out_text": "בהגדרות אפשר לחזור בלי הביטוי.",
   "s_not_saved": "לא נשמר",
   "s_live": "כל שינוי נשמר מיד.",
   "s_in_tile": "באריח",

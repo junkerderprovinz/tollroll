@@ -141,6 +141,8 @@
   "t_join_title": "Word lid met de frase van je vesting",
   "t_removed_title": "TollRoll is uit de vesting verwijderd",
   "t_removed_text": "Een ander lid heeft TollRoll eruit gehaald. Met de huidige frase kom je er weer in.",
+  "t_out_title": "TollRoll is uit de vesting gestapt",
+  "t_out_text": "In de instellingen kom je er zonder de frase weer in.",
   "s_not_saved": "niet opgeslagen",
   "s_live": "Elke wijziging wordt meteen opgeslagen.",
   "s_in_tile": "In de tegel",

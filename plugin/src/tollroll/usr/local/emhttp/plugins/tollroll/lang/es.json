@@ -146,6 +146,8 @@
   "t_join_title": "Únete con la frase de tu fortaleza",
   "t_removed_title": "TollRoll ha salido de la fortaleza",
   "t_removed_text": "Otro miembro sacó a TollRoll. Con la frase actual vuelves a entrar.",
+  "t_out_title": "TollRoll se ha retirado de la fortaleza",
+  "t_out_text": "En los ajustes vuelves a entrar sin la frase.",
   "s_not_saved": "sin guardar",
   "s_live": "Cada cambio se guarda al momento.",
   "s_in_tile": "En el mosaico",

@@ -141,6 +141,8 @@
   "t_join_title": "Kalenizin ifadesiyle katılın",
   "t_removed_title": "TollRoll kaleden çıkarıldı",
   "t_removed_text": "Başka bir üye TollRoll'u çıkardı. Güncel ifadeyle geri dönebilirsiniz.",
+  "t_out_title": "TollRoll kaleden ayrıldı",
+  "t_out_text": "Ayarlardan ifade olmadan geri dönebilirsiniz.",
   "s_not_saved": "kaydedilmedi",
   "s_live": "Her değişiklik hemen kaydedilir.",
   "s_in_tile": "Kutucukta",

@@ -146,6 +146,8 @@
   "t_join_title": "Alătură-te fortăreței tale cu fraza",
   "t_removed_title": "TollRoll a fost scos din fortăreață",
   "t_removed_text": "Un alt membru a scos TollRoll. Cu fraza actuală revii.",
+  "t_out_title": "TollRoll a ieșit din fortăreață",
+  "t_out_text": "În setări revii fără frază.",
   "s_not_saved": "nesalvat",
   "s_live": "Fiecare modificare se salvează imediat.",
   "s_in_tile": "În plăcuță",

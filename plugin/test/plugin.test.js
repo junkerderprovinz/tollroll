@@ -64,7 +64,7 @@ test('the service, the proxy and the removal share one socket', () => {
 test('the proxy forwards only what the pages use', () => {
   const proxy = read('server', 'api.php');
   for (const route of ['/api/board', '/api/icons', '/api/notify', '/api/notify/test',
-    '/api/fortress', '/api/fortress/join', '/api/fortress/leave', '/api/fortress/remove', '/api/fortress/status', '/api/tile', '/api/watch', '/api/rules']) {
+    '/api/fortress', '/api/fortress/join', '/api/fortress/leave', '/api/fortress/out', '/api/fortress/rejoin', '/api/fortress/remove', '/api/fortress/status', '/api/tile', '/api/watch', '/api/rules']) {
     assert.ok(proxy.includes(`'${route}'`), route);
   }
   assert.doesNotMatch(proxy, /\/api\/(sources|discover|test)'/, 'apps come only through the fortress');
@@ -133,6 +133,15 @@ test('a removed TollRoll points at the current phrase, since the one it knew may
   for (const k of ['t_removed_title', 't_removed_text']) {
     assert.doesNotMatch(de[k], /entfernt/, `de.${k} says herausgenommen, as the apps do`);
   }
+});
+
+test('a TollRoll that stepped out says so and that it gets back in without the phrase', () => {
+  const en = JSON.parse(read('lang', 'en.json'));
+  const de = JSON.parse(read('lang', 'de.json'));
+  assert.equal(en.t_out_title, 'TollRoll stepped out of the fortress');
+  assert.equal(de.t_out_title, 'TollRoll ist aus der Festung ausgetreten');
+  assert.match(en.t_out_text, /without the phrase/);
+  assert.match(de.t_out_text, /ohne die Phrase/);
 });
 
 test('the settings tabs run General, Notifications, Fortress and Info, each over its panel', () => {

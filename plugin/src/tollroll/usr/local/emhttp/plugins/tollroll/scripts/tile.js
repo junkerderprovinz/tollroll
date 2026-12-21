@@ -598,8 +598,10 @@
   function drawEmpty() {
     emptyEl.textContent = '';
     var removed = fort && fort.removedHere;
-    emptyEl.appendChild(Art.empty('fortress', removed ? L.t_removed_title : L.t_join_title));
+    var out = fort && fort.steppedOut;
+    emptyEl.appendChild(Art.empty('fortress', removed ? L.t_removed_title : out ? L.t_out_title : L.t_join_title));
     if (removed) emptyEl.appendChild(el('p', 'trl-empty-text', L.t_removed_text));
+    if (out) emptyEl.appendChild(el('p', 'trl-empty-text', L.t_out_text));
     var a = el('a', 'trl-btn trl-btn-primary');
     a.href = '/Settings/tollroll';
     a.appendChild(glyph('IconGear'));
@@ -710,7 +712,7 @@
     if (!view || !fort) return;
     var active = document.activeElement;
     var keep = active && tile.contains(active) && active.dataset ? active.dataset.focus : null;
-    var joined = fort.joined;
+    var joined = fort.joined && !fort.steppedOut;
     var lay = C.layout(view, fort, prefs.view), v = lay.view;
     var devices = C.mapDevices(fort, view.apps).length;
     subEl.textContent = !joined ? '' : v === 'map' ? C.plural(L, 't_map', devices, lang) : C.subtitle(view, L, lang, devices);

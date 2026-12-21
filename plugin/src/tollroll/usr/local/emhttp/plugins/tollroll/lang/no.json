@@ -141,6 +141,8 @@
   "t_join_title": "Bli med med frasen til festningen din",
   "t_removed_title": "TollRoll ble fjernet fra festningen",
   "t_removed_text": "Et annet medlem tok TollRoll ut. Med den gjeldende frasen kommer du inn igjen.",
+  "t_out_title": "TollRoll har trådt ut av festningen",
+  "t_out_text": "I innstillingene kommer du inn igjen uten frasen.",
   "s_not_saved": "ikke lagret",
   "s_live": "Hver endring lagres med en gang.",
   "s_in_tile": "I flisen",

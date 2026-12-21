@@ -142,9 +142,10 @@
   /* layout says what the tile shows: the view chosen in the header, the log
    * unless another one is. The server gets no row: its state is in its own
    * lines of the log. Out of a fortress that leaves the log window, with the
-   * prompt to join below, and nothing to choose in the header. */
+   * prompt to join below, and nothing to choose in the header. A tile that
+   * stepped out shows the same, with the way back in. */
   function layout(view, fort, chosen) {
-    var joined = !!(fort && fort.joined);
+    var joined = !!(fort && fort.joined && !fort.steppedOut);
     var views = joined ? ['log', 'apps', 'open', 'map'] : ['log'];
     var v = views.indexOf(chosen) >= 0 ? chosen : 'log';
     var apps = joined ? view.apps.filter(function (a) { return !a.local; }) : [];

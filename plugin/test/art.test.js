@@ -83,8 +83,9 @@ test("the tile's empty views and the settings' empty lists draw their pictures",
 test('the tile outside a fortress shows the gatehouse over its title and the way to the settings', () => {
   const tile = read('scripts', 'tile.js');
   const fn = tile.slice(tile.indexOf('function drawEmpty('), tile.indexOf('\n  }\n', tile.indexOf('function drawEmpty(')));
-  assert.match(fn, /Art\.empty\('fortress', removed \? L\.t_removed_title : L\.t_join_title\)/);
+  assert.match(fn, /Art\.empty\('fortress', removed \? L\.t_removed_title : out \? L\.t_out_title : L\.t_join_title\)/);
   assert.match(fn, /if \(removed\)[^\n]*L\.t_removed_text/, 'after a removal the line says what happened and how back in');
+  assert.match(fn, /if \(out\)[^\n]*L\.t_out_text/, 'a tile that stepped out says how it gets back in');
   assert.doesNotMatch(fn, /t_join_text/, 'a card with nothing in it yet carries no hint');
   assert.match(fn, /trl-btn trl-btn-primary/);
   const css = read('styles', 'tile.css');

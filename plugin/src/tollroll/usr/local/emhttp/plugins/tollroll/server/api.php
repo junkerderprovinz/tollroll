@@ -18,6 +18,8 @@
  *   POST api.php  path=notify_test data=JSON  -> POST /api/notify/test
  *   POST api.php  path=join        data=JSON  -> POST /api/fortress/join
  *   POST api.php  path=leave                  -> POST /api/fortress/leave
+ *   POST api.php  path=out                    -> POST /api/fortress/out
+ *   POST api.php  path=rejoin                 -> POST /api/fortress/rejoin
  *   POST api.php  path=remove      data=JSON  -> POST /api/fortress/remove
  *   POST api.php  path=tile        data=JSON  -> PUT  /api/tile
  *   POST api.php  path=hub         data=JSON  -> PUT  /api/hub
@@ -36,6 +38,7 @@ $reads  = ['board' => '/api/board', 'icons' => '/api/icons', 'notify' => '/api/n
            'advice' => '/api/advice', 'rules' => '/api/rules'];
 $writes = ['notify' => ['PUT', '/api/notify'], 'notify_test' => ['POST', '/api/notify/test'],
            'join' => ['POST', '/api/fortress/join'], 'leave' => ['POST', '/api/fortress/leave'],
+           'out' => ['POST', '/api/fortress/out'], 'rejoin' => ['POST', '/api/fortress/rejoin'],
            'remove' => ['POST', '/api/fortress/remove'],
            'tile' => ['PUT', '/api/tile'], 'hub' => ['PUT', '/api/hub'],
            'advice_dismiss' => ['POST', '/api/advice/dismiss'], 'watch' => ['POST', '/api/watch'],

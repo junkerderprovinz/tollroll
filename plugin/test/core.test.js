@@ -252,6 +252,12 @@ test('out of a fortress the tile is the log window above the prompt to join, wit
   for (const v of ['apps', 'open', 'map', 'all']) assert.equal(core.layout(view, { joined: false }, v).view, 'log', v);
 });
 
+test('a tile that stepped out of its fortress shows the log above the way back in', () => {
+  const view = { apps: [app()], log: [] };
+  const l = core.layout(view, { joined: true, steppedOut: true }, 'apps');
+  assert.deepEqual([l.view, l.views, l.apps, l.join], ['log', ['log'], [], true]);
+});
+
 test('out of a fortress the header offers no views, since there is only the log', () => {
   const l = core.layout({ apps: [app({ key: 'unraid', name: 'Unraid', local: true })], log: [] }, { joined: false }, 'log');
   assert.deepEqual([l.views, l.selector], [['log'], false]);

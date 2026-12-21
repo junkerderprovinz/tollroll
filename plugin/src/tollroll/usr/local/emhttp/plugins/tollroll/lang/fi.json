@@ -141,6 +141,8 @@
   "t_join_title": "Liity linnoitukseesi sen lauseella",
   "t_removed_title": "TollRoll poistettiin linnoituksesta",
   "t_removed_text": "Toinen jäsen poisti TollRollin. Nykyisellä lauseella pääset takaisin.",
+  "t_out_title": "TollRoll astui ulos linnoituksesta",
+  "t_out_text": "Asetuksissa liityt takaisin ilman lausetta.",
   "s_not_saved": "ei tallennettu",
   "s_live": "Jokainen muutos tallentuu heti.",
   "s_in_tile": "Ruudussa",
