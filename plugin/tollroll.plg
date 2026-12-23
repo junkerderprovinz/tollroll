@@ -33,6 +33,20 @@ One dashboard tile for the apps of your fortress: a row per app with how it is
 doing, and one log with the lines of all of them, filtered by a click. It joins
 the fortress with its phrase and reads the status report every member serves.
 
+### 1.3.4
+A tap on an (i) opens its hint on a phone or tablet. TollRoll is built on GlimStone 5.3.4 and ParleyPort 1.6.1.
+
+🐛 **Fixed**
+- **A tap on an (i) opens its hint.** On a touch screen the hints in Settings stayed closed, because only a mouse or the keyboard opened them. A tap anywhere else closes the hint again.
+
+🎨 **Design**
+- **The (i) is filled like the other glyphs** and follows the corners of your theme. With TowerTorch's line glyphs it is drawn as a line.
+- **On a light theme the pictures stand out from the card behind them.**
+- **On TowerTorch's light theme the marks on the Info buttons stand out from their button.** GitHub's was white on light grey, and PayPal's and Discord's were pale. Tab glyphs in a very light accent colour are a step darker.
+
+⚡ **Improved**
+- **Built on GlimStone 5.3.4 and ParleyPort 1.6.1.**
+
 ### 1.3.3
 TollRoll can step out of its fortress and come back in without the phrase. It is built on GlimStone 5.3.0 and ParleyPort 1.5.7.
 
