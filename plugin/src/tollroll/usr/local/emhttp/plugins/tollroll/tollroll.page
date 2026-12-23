@@ -21,7 +21,7 @@ $h = function ($k) use ($L) { return htmlspecialchars(isset($L[$k]) ? $L[$k] : $
 $trs_e = function ($s) { return htmlspecialchars((string)$s, ENT_QUOTES); };
 $trs_ver = '';
 if (preg_match('/<!ENTITY\s+version\s+"([^"]+)"/', (string)@file_get_contents('/var/log/plugins/tollroll.plg'), $trs_m)) $trs_ver = $trs_m[1];
-$trs_glimstone = '5.3.0';
+$trs_glimstone = '5.3.4';
 $trs_u = include '/usr/local/emhttp/plugins/tollroll/include/update.php';
 $trs_update = $trs_u();
 $trs_p = include '/usr/local/emhttp/plugins/tollroll/include/components.php';
@@ -37,7 +37,7 @@ $trs_num = function ($ver, $repo) use ($trs_e, $L) {
 $trs_marks = include '/usr/local/emhttp/plugins/tollroll/include/marks.php';
 /* An explanation sits in a bubble behind GlimStone's (i), drawn by notify-card.css and notify-card.js, so the cards stay short. */
 $trs_info_text = function ($text) use ($trs_e) {
-  return '<span class="glim-nc-info trs-info" tabindex="0" role="img" aria-label="'.$trs_e($text).'" data-tip="'.$trs_e($text).'"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="4.6" r="0.9" fill="currentColor"/><path d="M8 7v4.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>';
+  return '<span class="glim-nc-info trs-info" tabindex="0" role="img" aria-label="'.$trs_e($text).'" data-tip="'.$trs_e($text).'"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path class="glim-glyph-filled" fill="currentColor" fill-rule="evenodd" d="M0 0h16v16H0ZM8 3.5a1 1 0 1 0 0 2a1 1 0 1 0 0-2ZM7.2 7.6a.8.8 0 0 1 1.6 0v3.4a.8.8 0 0 1-1.6 0Z"/><g class="glim-glyph-line"><circle cx="8" cy="4.6" r="0.9" fill="currentColor"/><path d="M8 7v4.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></g></svg></span>';
 };
 $trs_info = function ($k) use ($L, $trs_info_text) { return $trs_info_text(isset($L[$k]) ? $L[$k] : $k); };
 $trs_app = function ($k) use ($L) { return str_replace('{app}', 'TollRoll', $L[$k]); };

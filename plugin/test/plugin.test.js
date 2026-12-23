@@ -211,7 +211,7 @@ test("a README button's name keeps its descenders inside its clip", () => {
 test('Info names the GlimStone version the plugin is built on, and a version never looks like a button', () => {
   const page = read('tollroll.page');
   const { targets } = JSON.parse(fs.readFileSync(path.join(ROOT, '..', 'glimstone.json'), 'utf8'));
-  assert.ok(targets.every((t) => t.version === '5.3.0'), 'glimstone.json pins every part to 5.3.0');
+  assert.ok(targets.every((t) => t.version === '5.3.4'), 'glimstone.json pins every part to 5.3.4');
   assert.ok(page.includes(`$trs_glimstone = '${targets[0].version}';`), `Info does not name GlimStone ${targets[0].version}`);
   assert.equal((page.match(/<\?=\$trs_num\(/g) || []).length, 3, 'the app, GlimStone and the parts the kit brings show their number through $trs_num');
   assert.doesNotMatch(page, /class="[^"]*(button|trs-btn)[^"]*trs-ver/, 'a version is plain text');
@@ -525,4 +525,34 @@ test('every glyph takes the colour of the text around it', () => {
     assert.match(/^<svg[^>]*>/.exec(svg)[0], /\sfill="currentColor"/, name);
     assert.doesNotMatch(svg, /fill="(?!currentColor|none)[^"]*"/, name);
   }
+});
+
+test("the settings page's (i) is GlimStone's filled glyph, with the line one for a line theme", () => {
+  const page = read('tollroll.page');
+  assert.match(page, /class="glim-nc-info trs-info"[^>]*><svg[^>]*><path class="glim-glyph-filled"[^>]*\/><g class="glim-glyph-line">/);
+  assert.doesNotMatch(page, /r="7" stroke="currentColor"/, 'no ring of its own round the (i)');
+});
+
+test('on a light theme a picture stands off the card behind it', () => {
+  const css = read('styles', 'glim-art.css');
+  const light = /html:is\(\.Theme--white, \.Theme--azure\) \.glim-art \{([^}]*)\}/.exec(css)[1];
+  assert.match(light, /--art-deep: color-mix\(in srgb, var\(--text-color, #1c1b1b\) 12%, var\(--background-color, #f2f2f2\)\);/);
+  assert.match(light, /--art-stone: color-mix\(in srgb, var\(--text-color, #1c1b1b\) 28%, var\(--art-deep\)\);/);
+  const tt = /html\.tt-popups-on:is\(\.Theme--white, \.Theme--azure\) \.glim-art \{([^}]*)\}/.exec(css)[1];
+  assert.match(tt, /--art-deep: color-mix\(in oklab, var\(--tt-surface-base, #f4f4f4\), var\(--tt-text, #161616\) 12%\);/);
+  assert.match(tt, /--art-stone: color-mix\(in oklab, var\(--tt-surface-3, #e0e0e0\), var\(--tt-text, #161616\) 28%\);/);
+});
+
+test("on TowerTorch's light theme the marks on the Info buttons take their dark colours", () => {
+  const css = read('styles', 'settings.css');
+  assert.match(css, /#trs-cfg \.trs-rbtn-unit \{[^}]*--trs-brand-github: #fff;/);
+  assert.match(css, /#trs-cfg \.trs-github-mark \{ color: var\(--trs-brand-github\); \}/);
+  assert.match(css, /html\.tt-popups-on:is\(\.Theme--white, \.Theme--azure\) #trs-cfg \.trs-rbtn-unit \{ --trs-brand-coffee: #ffcc00; --trs-brand-paypal: #003087; --trs-brand-github: #181717; --trs-brand-discord: #5865f2; \}/);
+});
+
+test('on a light theme a tab glyph in a pale accent comes down to .86, and to .4 with more contrast', () => {
+  const css = read('styles', 'settings.css');
+  assert.match(css, /html\.tt-popups-on:is\(\.Theme--white, \.Theme--azure\) \.trs-tab \{ --trs-glyph-l: \.86; --trs-glyph: oklab\(from var\(--tt-accent, #FCC419\) min\(l, var\(--trs-glyph-l\)\)/);
+  assert.match(css, /@media \(prefers-contrast: more\) \{\s*html\.tt-popups-on:is\(\.Theme--white, \.Theme--azure\) \.trs-tab \{ --trs-glyph-l: \.4; \}/);
+  assert.match(css, /html\.tt-popups-on \.trs-tab \.trs-tabico \{ color: var\(--trs-glyph\); \}/);
 });

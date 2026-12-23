@@ -265,7 +265,9 @@ html:is(.Theme--white, .Theme--azure) .trs-hero { --trs-hero-sil: 30%; }
    name on a dark tile that takes the brand's colour under the pointer. */
 #trs-cfg .trs-rbtn-rows { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 12px; }
 #trs-cfg .trs-rbtn-rows.trs-give { margin-top: 21px; }
-#trs-cfg .trs-rbtn-unit { position: relative; display: inline-flex; border-radius: var(--tt-radius-pill, 9999px); overflow: hidden; isolation: isolate; --trs-brand-coffee: #ffdd00; --trs-brand-paypal: #4fb5f0; --trs-brand-bitcoin: #f7931a; --trs-brand-discord: #949cf7; }
+#trs-cfg .trs-rbtn-unit { position: relative; display: inline-flex; border-radius: var(--tt-radius-pill, 9999px); overflow: hidden; isolation: isolate; --trs-brand-coffee: #ffdd00; --trs-brand-paypal: #4fb5f0; --trs-brand-bitcoin: #f7931a; --trs-brand-github: #fff; --trs-brand-discord: #949cf7; }
+/* TowerTorch's light button ground swallows a white or a pale mark. */
+html.tt-popups-on:is(.Theme--white, .Theme--azure) #trs-cfg .trs-rbtn-unit { --trs-brand-coffee: #ffcc00; --trs-brand-paypal: #003087; --trs-brand-github: #181717; --trs-brand-discord: #5865f2; }
 #trs-cfg .trs-rbtn { position: relative; display: block; flex: none; box-sizing: border-box; width: 160px; height: 46.6px; padding: 0; background: var(--tt-surface-3, #2e2e2e); color: #e6e6e6; text-decoration: none; cursor: pointer; }
 #trs-cfg .trs-rbtn:hover { text-decoration: none; }
 #trs-cfg .trs-rbtn:focus-visible { outline: none !important; box-shadow: inset 0 0 0 3px var(--tt-accent-ink, #FCC419) !important; }
@@ -279,7 +281,7 @@ html:is(.Theme--white, .Theme--azure) .trs-hero { --trs-hero-sil: 30%; }
 #trs-cfg .trs-rbtn-name { max-width: 100%; overflow: hidden; white-space: nowrap; padding-block: .15em; margin-block: -.15em; font-size: var(--tt-text-body, 14px); font-weight: 700; }
 #trs-cfg .trs-paypal-mark { color: var(--trs-brand-paypal); }
 #trs-cfg .trs-bitcoin-mark { color: var(--trs-brand-bitcoin); }
-#trs-cfg .trs-github-mark { color: #fff; }
+#trs-cfg .trs-github-mark { color: var(--trs-brand-github); }
 #trs-cfg .trs-discord-mark { color: var(--trs-brand-discord); }
 #trs-cfg .trs-tile-github { --trs-give: #181717; --trs-give-ink: #fff; }
 #trs-cfg .trs-tile-discord { --trs-give: #5865f2; --trs-give-ink: #fff; }
@@ -320,7 +322,15 @@ html.tt-popups-on .trs-page {
 html.tt-popups-on .trs-hero { --trs-hero-tint: var(--tt-accent, #FCC419); }
 html.tt-popups-on .trs-page .trs-h { font-size: var(--tt-sec-fs, 12px); font-weight: var(--tt-sec-fw, 500); letter-spacing: var(--tt-sec-ls, 1.2px); min-height: var(--tt-sec-h, 22px); }
 /* An idle tab's glyph wears the accent, the open tab wears it as its fill. */
-html.tt-popups-on .trs-tab .trs-tabico { color: var(--tt-accent, #FCC419); }
+html.tt-popups-on .trs-tab { --trs-glyph: var(--tt-accent, #FCC419); }
+/* GlimStone's --accent-glyph: a glyph is a shape and not text, so on a light
+   page only an accent paler than .86 comes down to that step, and with more
+   contrast it takes the ink's. */
+html.tt-popups-on:is(.Theme--white, .Theme--azure) .trs-tab { --trs-glyph-l: .86; --trs-glyph: oklab(from var(--tt-accent, #FCC419) min(l, var(--trs-glyph-l)) calc(a * min(1, var(--trs-glyph-l) / l)) calc(b * min(1, var(--trs-glyph-l) / l))); }
+@media (prefers-contrast: more) {
+  html.tt-popups-on:is(.Theme--white, .Theme--azure) .trs-tab { --trs-glyph-l: .4; }
+}
+html.tt-popups-on .trs-tab .trs-tabico { color: var(--trs-glyph); }
 html.tt-popups-on .trs-tab[aria-selected="true"] .trs-tabico { color: inherit; }
 /* An idle tab lights in TowerTorch's hover, as its own settings tabs do. */
 html.tt-popups-on .trs-page .trs-tab:not([aria-selected="true"]):hover { background: var(--tt-hover, var(--trs-tile)); box-shadow: none; }
