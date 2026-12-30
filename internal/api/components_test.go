@@ -7,6 +7,10 @@ func TestTheComponentsNameYggdrasilAndAgeWithTheirLicences(t *testing.T) {
 	if code != 200 {
 		t.Fatalf("code %d", code)
 	}
+	engine := out["components"].([]any)[0].(map[string]any)
+	if engine["name"] != "Engine" || engine["version"] != "1.2.3" || engine["repoUrl"] != "https://github.com/junkerderprovinz/tollroll" {
+		t.Errorf("first row = %v, want the service with its own version", engine)
+	}
 	got := map[string]map[string]any{}
 	for _, c := range out["components"].([]any) {
 		c := c.(map[string]any)

@@ -1,7 +1,8 @@
 <?php
-/* What the kit brings into the service, read from its build: name, version
-   and repository of each part, for the Components card. A service that does
-   not answer lists nothing, and the card shows GlimStone alone. */
+/* The service and what the kit brings into it: name, version and repository
+   of each part, for the Components card. The service comes first, the rest by
+   name, with ParleyPort last so it stays next to GlimStone. A service that
+   does not answer lists nothing, and the card shows GlimStone alone. */
 return function ($sock = '/var/run/tollroll.sock') {
   $ch = curl_init();
   curl_setopt_array($ch, [
@@ -20,5 +21,9 @@ return function ($sock = '/var/run/tollroll.sock') {
     if (!isset($c['name'], $c['version'], $c['repoUrl'])) continue;
     $parts[] = array('name' => $c['name'], 'version' => $c['version'], 'repoUrl' => $c['repoUrl']);
   }
+  $rank = function ($n) { return $n === 'Engine' ? 0 : ($n === 'ParleyPort' ? 2 : 1); };
+  usort($parts, function ($a, $b) use ($rank) {
+    return ($rank($a['name']) - $rank($b['name'])) ?: strcasecmp($a['name'], $b['name']);
+  });
   return $parts;
 };

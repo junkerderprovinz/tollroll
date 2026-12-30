@@ -170,7 +170,7 @@ func run(ctx context.Context, cfg config) error {
 		return err
 	}
 	srv := &http.Server{
-		Handler: api.New(api.Deps{Board: b, Channels: ch, Texts: alertTexts, Fortress: fort, Prefs: prefs.Open(cfg.Tile), Router: unraid.RouterLog, Watch: unraid.Mark, Hub: hb.Settings(), Rules: own,
+		Handler: api.New(api.Deps{Version: version, Board: b, Channels: ch, Texts: alertTexts, Fortress: fort, Prefs: prefs.Open(cfg.Tile), Router: unraid.RouterLog, Watch: unraid.Mark, Hub: hb.Settings(), Rules: own,
 			Advice: adv, Facts: facts}),
 		ReadHeaderTimeout: 5 * time.Second,
 	}

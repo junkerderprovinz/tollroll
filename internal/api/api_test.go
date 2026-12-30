@@ -70,7 +70,7 @@ func newEnv(t *testing.T) *env {
 	texts := func() (string, alert.Texts) {
 		return "en", alert.Texts{"n_test_title": "TollRoll test", "n_test_body": "It works."}
 	}
-	e.h = New(Deps{Board: b, Channels: ch, Texts: texts, Fortress: e.fort, Prefs: prefs.Open(filepath.Join(dir, "tile.json")),
+	e.h = New(Deps{Version: "1.2.3", Board: b, Channels: ch, Texts: texts, Fortress: e.fort, Prefs: prefs.Open(filepath.Join(dir, "tile.json")),
 		Hub:    hub.OpenStore(filepath.Join(dir, "hub.json")),
 		Rules:  rules.Open(filepath.Join(dir, "rules.json")),
 		Advice: advisor.Open(filepath.Join(dir, "advice.json")),

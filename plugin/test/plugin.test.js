@@ -270,7 +270,7 @@ test('the About card tells how TollRoll is made and asks for a coin, naming Toll
 test("the Version and Components cards speak every language with GlimStone's words", () => {
   const blanks = { s_vc_hint: '{app}', s_vc_checked: '{when}', s_vc_available: '{version}', s_vc_unreleased: '{version}', s_cc_hint: '{app}', s_notes_title: '{version}' };
   const keys = ['s_vc_title', 's_vc_hint', 's_vc_whats_new', 's_vc_check', 's_vc_checking', 's_vc_unchecked', 's_vc_current', 's_vc_checked',
-    's_vc_available', 's_vc_failed', 's_vc_plugins', 's_vc_unreleased', 's_cc_title', 's_cc_hint', 's_cc_design',
+    's_vc_available', 's_vc_failed', 's_vc_plugins', 's_vc_unreleased', 's_cc_title', 's_cc_hint', 's_cc_design', 's_cc_engine',
     's_notes_title', 's_notes_loading', 's_notes_none', 's_notes_failed', 's_notes_github'];
   for (const l of LANGS) {
     const t = JSON.parse(read('lang', l + '.json'));
@@ -320,12 +320,12 @@ test('the Components card names no licence', () => {
 test("every (i) in the Components card ends as a sentence, with its language's full stop", () => {
   for (const l of LANGS) {
     const t = JSON.parse(read('lang', l + '.json'));
-    for (const k of ['s_cc_hint', 's_cc_design', 's_cc_yggdrasil', 's_cc_age']) {
+    for (const k of ['s_cc_hint', 's_cc_design', 's_cc_engine', 's_cc_yggdrasil', 's_cc_age']) {
       if (l === 'th') assert.doesNotMatch(t[k], /[.。]$/, `${l}: ${k} closes with a space, as Thai does`);
       else assert.match(t[k], /\p{P}$/u, `${l}: ${k}`);
     }
   }
-  assert.equal(JSON.parse(read('lang', 'ja.json')).s_cc_design, 'デザインシステム。');
+  assert.equal(JSON.parse(read('lang', 'ja.json')).s_cc_design, '画面を形づくるデザインシステム。');
 });
 
 test('the service names the components, and a service that does not answer leaves only GlimStone', async (t) => {
@@ -349,13 +349,15 @@ test('the service names the components, and a service that does not answer leave
   }
   const sock = path.join(dir, 'tollroll.sock');
   const age = { name: 'age', version: 'v1.4.0', build: 'v1.4.0', repoUrl: 'https://github.com/FiloSottile/age', license: 'BSD-3-Clause', licenseUrl: 'https://github.com/FiloSottile/age/blob/main/LICENSE', hint: { en: 'x' } };
+  const row = (name) => ({ name, version: 'v1.0.0', repoUrl: 'https://example.org/' + name });
+  const served = [row('Engine'), row('ParleyPort'), row('Yggdrasil'), age, { name: 'half' }];
   const srv = require('node:http').createServer((req, res) => {
     res.setHeader('Content-Type', 'application/json');
-    res.end(req.url === '/api/components' ? JSON.stringify({ components: [age, { name: 'half' }] }) : '{}');
+    res.end(req.url === '/api/components' ? JSON.stringify({ components: served }) : '{}');
   });
   await new Promise((resolve) => srv.listen(sock, resolve));
   try {
-    assert.deepEqual(await parts(sock), [{ name: 'age', version: 'v1.4.0', repoUrl: age.repoUrl }]);
+    assert.deepEqual(await parts(sock), [row('Engine'), { name: 'age', version: 'v1.4.0', repoUrl: age.repoUrl }, row('Yggdrasil'), row('ParleyPort')]);
   } finally {
     srv.close();
     fs.rmSync(dir, { recursive: true, force: true });

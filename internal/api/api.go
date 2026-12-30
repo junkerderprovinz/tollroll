@@ -28,11 +28,12 @@ const maxBody = 64 << 10
 
 var langTag = regexp.MustCompile(`^[a-zA-Z]{2,3}([-_][a-zA-Z0-9]{2,8})?$`)
 
-// Deps are what the handler serves. Texts gives the words of a channel's
-// test message, Router what Unraid's syslog server keeps of the router,
-// Watch marks a finding of the server's watch as known or as a real
-// incident, and Rules are the user's own rules for the log.
+// Deps are what the handler serves. Version is the service's own, Texts gives
+// the words of a channel's test message, Router what Unraid's syslog server
+// keeps of the router, Watch marks a finding of the server's watch as known or
+// as a real incident, and Rules are the user's own rules for the log.
 type Deps struct {
+	Version  string
 	Board    *board.Board
 	Channels *channels.Store
 	Texts    func() (string, alert.Texts)
@@ -47,6 +48,7 @@ type Deps struct {
 }
 
 type handler struct {
+	version  string
 	board    *board.Board
 	channels *channels.Store
 	texts    func() (string, alert.Texts)
@@ -73,7 +75,7 @@ type Fortress interface {
 
 // New returns the handler.
 func New(d Deps) http.Handler {
-	h := &handler{board: d.Board, channels: d.Channels, texts: d.Texts, fortress: d.Fortress, prefs: d.Prefs, router: d.Router, watch: d.Watch, hub: d.Hub, advice: d.Advice, facts: d.Facts, rules: d.Rules}
+	h := &handler{version: d.Version, board: d.Board, channels: d.Channels, texts: d.Texts, fortress: d.Fortress, prefs: d.Prefs, router: d.Router, watch: d.Watch, hub: d.Hub, advice: d.Advice, facts: d.Facts, rules: d.Rules}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/board", h.view)
 	mux.HandleFunc("GET /api/icons", h.icons)
@@ -125,10 +127,11 @@ func (h *handler) dismiss(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// components lists what the kit brings into this build, for the Components
-// card on the Info tab.
+// components lists the service and what the kit brings into this build, for
+// the Components card on the Info tab.
 func (h *handler) components(w http.ResponseWriter, _ *http.Request) {
-	writeJSON(w, http.StatusOK, map[string][]components.Component{"components": components.List()})
+	engine := components.Component{Name: "Engine", Version: h.version, RepoURL: "https://github.com/junkerderprovinz/tollroll"}
+	writeJSON(w, http.StatusOK, map[string][]components.Component{"components": append([]components.Component{engine}, components.List()...)})
 }
 
 func (h *handler) ownRules(w http.ResponseWriter, _ *http.Request) {
